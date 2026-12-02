@@ -365,6 +365,11 @@ section[id]{scroll-margin-top:80px}
 .spec-title .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
 .spec-tagline{max-width:640px;font-family:'Fraunces',Georgia,'Times New Roman',serif;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.5;color:var(--ink-soft)}
 .spec-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.download-hint{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ink-soft)}
+.download-hint .dh-arrow{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;background:var(--mustard);color:var(--on-mustard);font-size:14px;animation:dh-bob 1.8s var(--ease) infinite}
+.download-hint:hover{color:var(--tomato-text)}
+.download-hint:hover .dh-arrow{background:var(--tomato-deep);color:var(--on-accent)}
+@keyframes dh-bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 .spec-hero .stamp{top:90px;right:var(--pad)}
 .specs{border:2px solid var(--ink);background:var(--card);box-shadow:var(--shadow);margin-top:44px;transform:rotate(-.3deg)}
 .specs .srow{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--ink)}
@@ -410,6 +415,7 @@ section[id]{scroll-margin-top:80px}
 .slip.empty code{font-size:11px;word-break:break-all}
 .slips .fine{font-size:11px;color:var(--mute);margin-top:14px;line-height:1.7}
 @media(max-width:960px){.spec-body{grid-template-columns:1fr}.slips{position:static;max-height:none;overflow:visible}}
+#download{scroll-margin-top:80px}
 
 /* prints (screenshots) */
 .prints{padding:64px var(--pad);border-top:2px solid var(--ink)}
@@ -421,7 +427,7 @@ section[id]{scroll-margin-top:80px}
 .print:hover{transform:rotate(0)}
 .print button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .print img{width:100%;max-height:540px;object-fit:cover;border:2px solid var(--ink)}
-.print:first-child:nth-last-child(odd) img{max-height:620px}
+.print:first-child:nth-last-child(odd) img{max-height:none}
 .print img[src$=".svg"],.print img[src$=".png"]{object-fit:contain;background:var(--paper-2)}
 .print figcaption{display:flex;justify-content:space-between;gap:12px;padding:10px 4px 0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .print figcaption .x{color:var(--tomato-text);font-weight:700}

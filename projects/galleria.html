@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>try{if(localStorage.getItem("aryan-v2-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <title>Galleria — Spec Sheet · Aryan™ Press</title>
-<meta name="description" content="An attempt at a good native Linux gallery app — beautiful UI, advanced editing, zero bloat.">
+<meta name="description" content="A gallery, darkroom and print atelier — native on desktop and Android, beautiful UI, advanced editing, zero bloat.">
 <meta name="theme-color" content="#FBF7ED">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aryan™ Press">
 <meta property="og:title" content="Galleria — Spec Sheet · Aryan™ Press">
-<meta property="og:description" content="An attempt at a good native Linux gallery app — beautiful UI, advanced editing, zero bloat.">
+<meta property="og:description" content="A gallery, darkroom and print atelier — native on desktop and Android, beautiful UI, advanced editing, zero bloat.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://humon.is-a.dev/projects/galleria">
 <meta property="og:url" content="https://humon.is-a.dev/projects/galleria">
@@ -27,7 +27,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "Galleria",
-      "description": "An attempt at a good native Linux gallery app — beautiful UI, advanced editing, zero bloat.",
+      "description": "A gallery, darkroom and print atelier — native on desktop and Android, beautiful UI, advanced editing, zero bloat.",
       "url": "https://humon.is-a.dev/projects/galleria",
       "image": "https://humon.is-a.dev/assets/og-card.png",
       "applicationCategory": "MultimediaApplication",
@@ -49,7 +49,7 @@
       "sameAs": [
         "https://github.com/ARYAN007H/galleria"
       ],
-      "operatingSystem": "Linux, macOS, Windows"
+      "operatingSystem": "Linux, macOS, Windows, Android"
     },
     {
       "@type": "BreadcrumbList",
@@ -76,7 +76,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/spacemono-normal-400.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/caveat-normal-700.woff2">
 <link rel="stylesheet" href="../fonts.css?v=1">
-<link rel="stylesheet" href="../style.css?v=10">
+<link rel="stylesheet" href="../style.css?v=11">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 </head>
 <body>
@@ -101,20 +101,21 @@
 
 <section class="spec-hero">
   <a class="back" href="../index.html#shelf">← Back to the drawer</a>
-  <p class="spec-kicker">Spec sheet № 02 / 12 · Gallery · Native Linux</p>
+  <p class="spec-kicker">Spec sheet № 02 / 12 · Gallery · Desktop + Android</p>
   <h1 class="spec-title">Galleria</h1>
-  <p class="spec-tagline">An attempt at a good native Linux gallery app — beautiful UI, advanced editing, zero bloat.</p>
+  <p class="spec-tagline">A gallery, darkroom and print atelier — native on desktop and Android, beautiful UI, advanced editing, zero bloat.</p>
   <div class="spec-actions">
     <a class="btn primary" href="https://github.com/ARYAN007H/galleria" target="_blank" rel="noopener">GitHub ↗</a>
     <a class="btn cobalt" href="https://aryan007h.github.io/galleria/" target="_blank" rel="noopener">▶ Live demo ↗</a>
   </div>
+  <a class="download-hint" href="#download"><span>Scroll to download</span><span class="dh-arrow" aria-hidden="true">↓</span></a>
   <span class="stamp">shipped ✓</span>
   <div class="specs">
     <div class="srow">
       <div class="spec"><div class="k">Language</div><div class="v">Svelte</div></div>
       <div class="spec"><div class="k">Stars</div><div class="v">★ 1</div></div>
-      <div class="spec"><div class="k">Latest release</div><div class="v">v0.16.2</div></div>
-      <div class="spec"><div class="k">Updated</div><div class="v">Oct 2026</div></div>
+      <div class="spec"><div class="k">Latest release</div><div class="v">v0.27.5</div></div>
+      <div class="spec"><div class="k">Updated</div><div class="v">Dec 2026</div></div>
     </div>
   </div>
 </section>
@@ -122,30 +123,31 @@
 <main class="spec-body" id="content">
   <div>
     <h2>About <em>this one</em></h2>
-    <p class="reveal">Galleria started with a simple frustration: Linux photo managers are either dated or bloated. Galleria is the answer — a gallery that treats photos like they&#x27;re worth looking at, with an editing engine (LightCraft) built in.</p>
-<p class="reveal">It ships for Linux, Windows and macOS with full installer coverage, release after release. Portable edits, expressive UI, and a site you can browse in the browser too.</p>
+    <p class="reveal">Galleria started with a simple frustration: photo managers are either dated or bloated. Galleria is the answer — a gallery that treats photos like they&#x27;re worth looking at, with a GPU darkroom, a print atelier and an exhibition room built in.</p>
+<p class="reveal">It ships for Linux, Windows, macOS and Android with full installer coverage, release after release. Portable edits, expressive UI, and a site you can browse in the browser too.</p>
     <h2 style="margin-top:40px">What's <em>in it</em></h2>
-    <ul class="feat"><li class="reveal">LightCraft editing engine — portable edits, non-destructive workflow</li>
-<li class="reveal">Expressive, modern UI inspired by Material You</li>
-<li class="reveal">Full installer matrix: AppImage, .deb, .rpm, .exe, .msi, .dmg</li>
-<li class="reveal">Live web presence at aryan007h.github.io/galleria</li></ul>
+    <ul class="feat"><li class="reveal">LightCraft darkroom — GPU grading, live histogram, non-destructive edits</li>
+<li class="reveal">Frame Atelier — archival borders, paper stocks and inks for print-ready work</li>
+<li class="reveal">Boards and Exhibition — compose triptychs, then hang them with plate lighting</li>
+<li class="reveal">Desktop + Android: AppImage, .deb, .rpm, .exe, .msi, .dmg, universal APK</li></ul>
     <h2 style="margin-top:40px">Made <em>with</em></h2>
-    <div class="chips"><span class="chip">Svelte</span><span class="chip">LightCraft Engine</span><span class="chip">Tauri</span><span class="chip">Cross-platform</span></div>
+    <div class="chips"><span class="chip">Svelte</span><span class="chip">LightCraft Engine</span><span class="chip">Tauri</span><span class="chip">Rust</span><span class="chip">Material 3 Expressive</span></div>
     <p style="margin-top:28px"><a class="btn" href="https://github.com/ARYAN007H/galleria" target="_blank" rel="noopener">Read the full README ↗</a></p>
   </div>
   <aside>
     <div class="slips" id="download" data-repo="ARYAN007H/galleria">
       <h3>✂ Take one home</h3>
-      <p class="sub">Latest: v0.16.2 · 28 Oct 2026. Tear off what you need.</p>
-      <a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.16.2/Galleria.Expressive_0.16.2_amd64.AppImage" download><span>Linux · AppImage</span><span class="dl">↓ take</span></a>
-<a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.16.2/Galleria.Expressive_0.16.2_amd64.deb" download><span>Linux · Debian .deb</span><span class="dl">↓ take</span></a>
-<a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.16.2/Galleria.Expressive-0.16.2-1.x86_64.rpm" download><span>Linux · Fedora .rpm</span><span class="dl">↓ take</span></a>
-<a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.16.2/Galleria.Expressive_0.16.2_x64-setup.exe" download><span>Windows · Installer .exe</span><span class="dl">↓ take</span></a>
-<a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.16.2/Galleria.Expressive_0.16.2_x64_en-US.msi" download><span>Windows · MSI</span><span class="dl">↓ take</span></a>
-<a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.16.2/Galleria.Expressive_0.16.2_x64.dmg" download><span>macOS · Intel .dmg</span><span class="dl">↓ take</span></a>
-<a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.16.2/Galleria.Expressive_0.16.2_aarch64.dmg" download><span>macOS · Apple Silicon .dmg</span><span class="dl">↓ take</span></a>
+      <p class="sub">Latest: v0.27.5 · 2 Dec 2026. Tear off what you need.</p>
+      <a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.27.5/Galleria.Expressive_0.27.5_amd64.AppImage" download><span>Linux · AppImage</span><span class="dl">↓ take</span></a>
+<a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.27.5/Galleria.Expressive_0.27.5_amd64.deb" download><span>Linux · Debian .deb</span><span class="dl">↓ take</span></a>
+<a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.27.5/Galleria.Expressive-0.27.5-1.x86_64.rpm" download><span>Linux · Fedora .rpm</span><span class="dl">↓ take</span></a>
+<a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.27.5/Galleria.Expressive_0.27.5_x64-setup.exe" download><span>Windows · Installer .exe</span><span class="dl">↓ take</span></a>
+<a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.27.5/Galleria.Expressive_0.27.5_x64_en-US.msi" download><span>Windows · MSI</span><span class="dl">↓ take</span></a>
+<a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.27.5/Galleria.Expressive_0.27.5_x64.dmg" download><span>macOS · Intel .dmg</span><span class="dl">↓ take</span></a>
+<a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.27.5/Galleria.Expressive_0.27.5_aarch64.dmg" download><span>macOS · Apple Silicon .dmg</span><span class="dl">↓ take</span></a>
+<a class="slip" href="https://github.com/ARYAN007H/galleria/releases/download/v0.27.5/Galleria.Expressive_0.27.5_universal.apk" download><span>Android · Universal APK</span><span class="dl">↓ take</span></a>
 <a class="slip all" href="https://github.com/ARYAN007H/galleria/releases" target="_blank" rel="noopener"><span>All releases &amp; notes</span><span class="dl">↗ GitHub</span></a>
-      <p class="fine">7 release(s) · latest v0.16.2 (28 Oct 2026)<br>Source: https://github.com/ARYAN007H/galleria</p>
+      <p class="fine">Latest v0.27.5 (2 Dec 2026), builds for desktop and Android<br>Source: https://github.com/ARYAN007H/galleria</p>
     </div>
   </aside>
 </main>
@@ -156,12 +158,14 @@
       <p class="sec-kicker">Prints</p>
       <h2 class="sec-title">Screenshots</h2>
     </div>
-    <p class="sec-desc">Click a print to hold it up close. Real captures where they exist; mocks are labelled.</p>
+    <p class="sec-desc">Click a print to hold it up close. Five real captures from v0.27.5 — photos, darkroom, frames, boards and the exhibition room.</p>
   </div>
   <div class="print-grid">
-<figure class="print reveal"><button data-full="../assets/screenshots/galleria/gallery.jpg" aria-label="Enlarge: Gallery grid"><img src="../assets/screenshots/galleria/gallery.jpg" width="1280" height="800" alt="Gallery grid" loading="lazy" decoding="async"></button><figcaption><span>Gallery grid</span><span class="x">⤢</span></figcaption></figure>
-<figure class="print reveal"><button data-full="../assets/screenshots/galleria/editor.jpg" aria-label="Enlarge: Editor"><img src="../assets/screenshots/galleria/editor.jpg" width="1280" height="800" alt="Editor" loading="lazy" decoding="async"></button><figcaption><span>Editor</span><span class="x">⤢</span></figcaption></figure>
-<figure class="print reveal"><button data-full="../assets/screenshots/galleria/color-grading.jpg" aria-label="Enlarge: Colour grading wheels"><img src="../assets/screenshots/galleria/color-grading.jpg" width="1280" height="800" alt="Colour grading wheels" loading="lazy" decoding="async"></button><figcaption><span>Colour grading wheels</span><span class="x">⤢</span></figcaption></figure>
+<figure class="print reveal"><button data-full="../assets/screenshots/galleria/photos.jpg" aria-label="Enlarge: Photos — two-column mosaic"><img src="../assets/screenshots/galleria/photos.jpg" width="1210" height="810" alt="Photos view: a two-column mosaic of full-bleed photographs with floating pill navigation" loading="lazy" decoding="async"></button><figcaption><span>Photos · two-column mosaic</span><span class="x">⤢</span></figcaption></figure>
+<figure class="print reveal"><button data-full="../assets/screenshots/galleria/darkroom.jpg" aria-label="Enlarge: Darkroom — GPU grading"><img src="../assets/screenshots/galleria/darkroom.jpg" width="1210" height="810" alt="Darkroom with live RGB histogram, Light and Color panel and a developed mountain landscape" loading="lazy" decoding="async"></button><figcaption><span>Darkroom · GPU grading</span><span class="x">⤢</span></figcaption></figure>
+<figure class="print reveal"><button data-full="../assets/screenshots/galleria/frame-atelier.jpg" aria-label="Enlarge: Frame Atelier — archival borders"><img src="../assets/screenshots/galleria/frame-atelier.jpg" width="1210" height="810" alt="Frame Atelier showing an archival Leica M Minimal frame with paper stock, ink and border controls" loading="lazy" decoding="async"></button><figcaption><span>Frame Atelier · archival borders</span><span class="x">⤢</span></figcaption></figure>
+<figure class="print reveal"><button data-full="../assets/screenshots/galleria/boards.jpg" aria-label="Enlarge: Boards — hero triptych"><img src="../assets/screenshots/galleria/boards.jpg" width="1210" height="810" alt="Boards view composing an asymmetric hero triptych titled Autumn Monograph" loading="lazy" decoding="async"></button><figcaption><span>Boards · hero triptych</span><span class="x">⤢</span></figcaption></figure>
+<figure class="print reveal"><button data-full="../assets/screenshots/galleria/exhibition.jpg" aria-label="Enlarge: Exhibition — plate lighting"><img src="../assets/screenshots/galleria/exhibition.jpg" width="1210" height="810" alt="Exhibition mode showing a framed photograph, PLATE 01 / 2009 placard and lighting presets" loading="lazy" decoding="async"></button><figcaption><span>Exhibition · plate lighting</span><span class="x">⤢</span></figcaption></figure>
   </div>
 </section>
 
