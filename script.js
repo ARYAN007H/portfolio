@@ -349,5 +349,25 @@
       .catch(() => {});
   });
 
+  /* total downloads across every release: sum of asset download_count */
+  document.querySelectorAll('[data-downloads][data-repo]').forEach(el => {
+    const repo = el.dataset.repo;
+    const key = 'aryan-downloads:v1:' + repo;
+    const apply = state => {
+      if(state && typeof state.total === 'number') el.textContent = state.total.toLocaleString('en-GB');
+    };
+    try{ apply(JSON.parse(localStorage.getItem(key))); }catch(e){}
+    fetch('https://api.github.com/repos/' + repo + '/releases?per_page=100', {headers: {'Accept': 'application/vnd.github+json'}})
+      .then(res => res.ok ? res.json() : Promise.reject(res.status))
+      .then(data => {
+        if(!Array.isArray(data)) return;
+        const total = data.reduce((sum, rel) => sum + ((rel.assets || []).reduce((s, a) => s + (a.download_count || 0), 0)), 0);
+        const state = {t: Date.now(), total};
+        try{ localStorage.setItem(key, JSON.stringify(state)); }catch(e){}
+        apply(state);
+      })
+      .catch(() => {});
+  });
+
   document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 })();

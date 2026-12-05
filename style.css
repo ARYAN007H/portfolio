@@ -372,7 +372,8 @@ section[id]{scroll-margin-top:80px}
 @keyframes dh-bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 .spec-hero .stamp{top:90px;right:var(--pad)}
 .specs{border:2px solid var(--ink);background:var(--card);box-shadow:var(--shadow);margin-top:44px;transform:rotate(-.3deg)}
-.specs .srow{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--ink)}
+.specs .srow{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:2px solid var(--ink)}
+.spec .v[data-downloads]{font-variant-numeric:tabular-nums}
 .specs .srow:last-child{border-bottom:none}
 .spec{padding:16px 18px;border-right:1px dashed var(--line)}
 .spec:last-child{border-right:none}
