@@ -1,6 +1,6 @@
 # Aryan™ Press
 
-> Developer portfolio of Aryan, a 17-year-old in India building native apps and small web tools. Twelve projects, all free, no accounts.
+> Developer portfolio of Aryan, an 18-year-old in India building native apps and small web tools. Twelve projects, all free, no accounts.
 
 ## Projects
 - [Archivum](https://humon.is-a.dev/projects/archivum): A free digital library of thousands of books — Project Gutenberg + Internet Archive, displayed beautifully.
