@@ -1,11 +1,12 @@
 /* Aryan™ Press — editorial layer for the live GitHub catalogue.
  *
- * GitHub is the source of truth: which public, non-fork repos exist, plus
- * their stars, languages, push dates and latest releases. This file only adds
- * the paper-catalogue voice for known repos and decides what gets pinned.
+ * GitHub is the source of truth: which public, non-fork, non-archived repos
+ * exist, plus their stars, languages, push dates and latest releases. This
+ * file only adds the paper-catalogue voice for known repos and decides what
+ * gets pinned.
  *
- *   - Delete a repo (or make it private) and its card + counts disappear on
- *     the next load — nothing to edit here.
+ *   - Delete a repo, make it private, or archive it and its card + counts
+ *     disappear on the next load — nothing to edit here.
  *   - New public, non-fork repo with a description → automatic card, linking
  *     to the auto spec sheet at projects/repo.html?repo=<name>.
  *   - Add an entry here to give a repo a curated card + static spec sheet
@@ -68,14 +69,6 @@ window.ARYAN_PRESS = {
         alt: 'CamDroid viewfinder',
         blurb: 'Your Android, reborn as a 4K webcam for Linux. ~30ms latency.'
       }
-    },
-    Musico: {
-      name: 'Musico',
-      slug: 'musico',
-      blurb: 'My own music player for Linux — because every player I tried got in the way of the music.',
-      tags: 'Rust',
-      stamp: 'shipped',
-      badge: 'downloads'
     },
     cloudy: {
       name: 'Cloudy',

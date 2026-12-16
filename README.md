@@ -4,23 +4,23 @@ A static portfolio styled as a riso-printed catalogue: ink on paper, with a fron
 
 ## Live catalogue
 
-GitHub is the source of truth. The front page asks `/api/catalogue` (a Cloudflare Pages Function) for every **public, non-fork** repository owned by `ARYAN007H`, plus each repo's latest release, then renders:
+GitHub is the source of truth. The front page asks `/api/catalogue` (a Cloudflare Pages Function) for every **public, non-fork, non-archived** repository owned by `ARYAN007H`, plus each repo's latest release, then renders:
 
 - the project cards, language filter tabs, pinned board, statistics and language shelf;
 - each card's title, blurb, stack tag, stars, language and push date;
 - the download slips and latest-release details on each project sheet.
 
-The counts in `index.html` are placeholders (or a static fallback) — nothing is hardcoded. Delete a repository, make it private, or fork it, and its card, pin, counts and shelf bar disappear on the next load. If a repo disappears, its old spec sheet shows a “Taken off the shelf” notice instead of stale details.
+The counts in `index.html` are placeholders (or a static fallback) — nothing is hardcoded. Delete a repository, make it private, archive it, or fork it, and its card, pin, counts and shelf bar disappear on the next load. If a repo disappears, its old spec sheet shows a “Taken off the shelf” notice instead of stale details.
 
 ### How a repo gets a card
 
 | Repo state | What happens |
 | --- | --- |
-| Public, non-fork, listed in `projects-data.js` | Curated title, blurb, tags, stamp/badge, pin and spec-sheet link. |
-| Public, non-fork, **not** listed in `projects-data.js` with a description | Automatic card in the catalogue; opens the generic sheet at `projects/repo.html?repo=<name>`. |
+| Public, non-fork, non-archived, listed in `projects-data.js` | Curated title, blurb, tags, stamp/badge, pin and spec-sheet link. |
+| Public, non-fork, non-archived, **not** listed in `projects-data.js` with a description | Automatic card in the catalogue; opens the generic sheet at `projects/repo.html?repo=<name>`. |
 | Public with no description and not curated | Skipped (quality gate). |
 | In `exclude` (`portfolio`, `homebrew-tap`) | Never shown. |
-| Fork or private | Filtered out (the function also strips private repos before responding). |
+| Fork, private, or archived on GitHub | Filtered out. Archived repos (such as Musico, superseded by Music0) stay in GitHub’s archive, not the drawer. |
 
 `projects-data.js` is only the editorial layer: names, voice, stack tags, badges, pins, and the `exclude` list. Keys are GitHub repo names, matched case-insensitively.
 
@@ -29,7 +29,7 @@ The counts in `index.html` are placeholders (or a static fallback) — nothing i
 A Cloudflare Pages Function mapped to `GET /api/catalogue`:
 
 - reads public repos via the GitHub REST API and the latest release per repo;
-- filters out forks, private/internal repos and excluded names;
+- filters out forks, archived repos, private/internal repos and excluded names;
 - caches the result at the edge for 5 minutes (`caches.default`), with a day-long stored copy used as a stale fallback if GitHub is rate-limited or down;
 - falls back to a bundled last-known snapshot (`functions/api/catalogue-snapshot.js`) if GitHub fails on a cold cache, so the front page never shows an empty drawer;
 - uses the optional `GITHUB_TOKEN` Pages secret (read-only public access is enough) to raise GitHub's rate limit.

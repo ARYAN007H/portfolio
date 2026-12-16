@@ -475,7 +475,7 @@
     const items = [];
     rawList.forEach(raw => {
       if(!raw || !raw.name) return;
-      if(raw.fork || raw.private || raw.disabled) return;
+      if(raw.fork || raw.private || raw.disabled || raw.archived) return;
       if(raw.visibility && raw.visibility !== 'public') return;
       const key = String(raw.name).toLowerCase();
       if(EXCLUDE.has(key) || seen.has(key)) return;
@@ -798,7 +798,6 @@
     if(body){
       const extra = [];
       if(item.license) extra.push('Licensed under ' + esc(item.license) + '.');
-      if(item.archived) extra.push('Archived — kept on the shelf for the record.');
       body.innerHTML = '<h2>About <em>this one</em></h2>' +
         '<p class="reveal">' + esc(item.blurb) + '</p>' +
         '<p class="reveal">Live details come straight from <a href="' + esc(item.url) + '" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">' + esc(item.fullName) + ' ↗</a>' + (extra.length ? ' ' + extra.join(' ') : '') + '</p>' +

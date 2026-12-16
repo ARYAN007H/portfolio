@@ -3,7 +3,7 @@
 > Developer portfolio of Aryan, an 18-year-old in India building native apps and small web tools. A live catalogue of original projects — all free, no accounts — pulled from GitHub.
 
 ## Projects
-The catalogue is generated live from public, non-fork repositories at https://github.com/ARYAN007H — new projects appear automatically, and delisted ones drop off.
+The catalogue is generated live from public, non-fork, non-archived repositories at https://github.com/ARYAN007H — new projects appear automatically, and delisted, private or archived ones drop off.
 - [Archivum](https://humon.is-a.dev/projects/archivum): A free digital library of thousands of books — Project Gutenberg + Internet Archive, displayed beautifully.
 - [CamDroid](https://humon.is-a.dev/projects/camdroid): Turn your Android device into a high-performance, ultra-low-latency virtual webcam & microphone for Linux.
 - [Chess0](https://humon.is-a.dev/projects/chess0): A chess engine written 100% from scratch in TypeScript — playing in your browser at over a million nodes per second.
@@ -12,7 +12,6 @@ The catalogue is generated live from public, non-fork repositories at https://gi
 - [Galleria](https://humon.is-a.dev/projects/galleria): A gallery, darkroom and print atelier — native on desktop and Android, zero bloat.
 - [Info9](https://humon.is-a.dev/projects/info9): A zero-key, free & open-source intelligence workbench. Five specialist modules, no paid API keys, no accounts.
 - [Music0](https://humon.is-a.dev/projects/music0): Online music streaming in Compose Multiplatform & Rust — InnerTube, JioSaavn & yt-dlp across Android, Linux, macOS and Windows.
-- [Musico](https://humon.is-a.dev/projects/musico): My own music player for Linux — because every player I tried got in the way of the music.
 - [Receipts](https://humon.is-a.dev/projects/agent-skills): Evidence-based completion receipts for coding agents — your agent says “90% done”, Receipts makes it prove it or prove otherwise.
 - [U&I](https://humon.is-a.dev/projects/uni): A private, exactly-two-people app for couples — the couple app that can't betray its users.
 

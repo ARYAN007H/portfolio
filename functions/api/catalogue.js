@@ -1,9 +1,9 @@
 /**
  * GET /api/catalogue — live project catalogue for Aryan™ Press.
  *
- * Cloudflare Pages Function. Reads public, non-fork repos + their latest
- * release from the GitHub REST API, keeps a short edge cache and serves the
- * last good copy if GitHub is slow or rate-limited.
+ * Cloudflare Pages Function. Reads public, non-fork, non-archived repos +
+ * their latest release from the GitHub REST API, keeps a short edge cache and
+ * serves the last good copy if GitHub is slow or rate-limited.
  *
  * Optional Pages secret: GITHUB_TOKEN (fine-grained / read-only public access)
  * raises the GitHub rate limit. Private and internal repos are always filtered
@@ -16,7 +16,7 @@ import SNAPSHOT from './catalogue-snapshot.js';
 const GITHUB_USER = 'ARYAN007H';
 const EXCLUDE = new Set(['portfolio', 'homebrew-tap']);
 const TTL_MS = 5 * 60 * 1000;
-const CACHE_URL = 'https://aryan-press.internal/api/catalogue:v1';
+const CACHE_URL = 'https://aryan-press.internal/api/catalogue:v2';
 const API = 'https://api.github.com';
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
@@ -24,7 +24,7 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   headers: {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
-    'X-Catalogue-Version': '2',
+    'X-Catalogue-Version': '3',
   },
 });
 
@@ -60,7 +60,8 @@ async function fetchRepos(token) {
 
 function isPublicProject(repo) {
   if (!repo || !repo.name) return false;
-  if (repo.fork || repo.private || repo.disabled) return false;
+  // Archived repos (like Musico, now Music0) belong in the archive, not the drawer.
+  if (repo.fork || repo.private || repo.disabled || repo.archived) return false;
   if (repo.visibility && repo.visibility !== 'public') return false;
   return !EXCLUDE.has(repo.name.toLowerCase());
 }
@@ -126,10 +127,12 @@ async function buildCatalogue(token) {
 }
 
 function snapshotCatalogue() {
+  const projects = (SNAPSHOT && Array.isArray(SNAPSHOT.projects) ? SNAPSHOT.projects : [])
+    .filter(project => project && !project.archived && !project.fork && !project.private);
   return {
     fetchedAt: Date.now(),
     user: (SNAPSHOT && SNAPSHOT.user) || GITHUB_USER,
-    projects: (SNAPSHOT && Array.isArray(SNAPSHOT.projects)) ? SNAPSHOT.projects : [],
+    projects,
     stale: true,
     fallback: true,
   };

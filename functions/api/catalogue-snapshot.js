@@ -2,7 +2,8 @@
  * Last-known good catalogue, bundled with the Pages Function.
  *
  * Served only when GitHub is unreachable or rate-limited on a cold edge cache.
- * Refresh by regenerating from a live /api/catalogue response.
+ * Archived repos are excluded. Refresh by regenerating from a live
+ * /api/catalogue response.
  */
 
 const SNAPSHOT = {
@@ -320,88 +321,6 @@ const SNAPSHOT = {
             "browser_download_url": "https://github.com/ARYAN007H/Music0/releases/download/v1.0.3/SHA256SUMS.txt",
             "size": 930,
             "download_count": 4
-          }
-        ]
-      }
-    },
-    {
-      "name": "Musico",
-      "full_name": "ARYAN007H/Musico",
-      "html_url": "https://github.com/ARYAN007H/Musico",
-      "description": "my own music player for linux , coz all that exist are trash ui and not good for me",
-      "homepage": "https://aryan007h.github.io/Musico/",
-      "language": "Rust",
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "archived": true,
-      "fork": false,
-      "private": false,
-      "visibility": "public",
-      "topics": [],
-      "license": {
-        "spdx_id": "MIT",
-        "name": "MIT License"
-      },
-      "pushed_at": "2026-12-06T20:41:27Z",
-      "updated_at": "2026-12-08T11:49:58Z",
-      "latestRelease": {
-        "tag_name": "v0.4.0-rc2",
-        "published_at": "2026-10-27T23:38:14Z",
-        "html_url": "https://github.com/ARYAN007H/Musico/releases/tag/v0.4.0-rc2",
-        "assets": [
-          {
-            "name": "Musico-0.4.0-1.x86_64.rpm",
-            "browser_download_url": "https://github.com/ARYAN007H/Musico/releases/download/v0.4.0-rc2/Musico-0.4.0-1.x86_64.rpm",
-            "size": 7528304,
-            "download_count": 5
-          },
-          {
-            "name": "musico-linux-x86_64",
-            "browser_download_url": "https://github.com/ARYAN007H/Musico/releases/download/v0.4.0-rc2/musico-linux-x86_64",
-            "size": 18816624,
-            "download_count": 1
-          },
-          {
-            "name": "musico-linux-x86_64.tar.gz",
-            "browser_download_url": "https://github.com/ARYAN007H/Musico/releases/download/v0.4.0-rc2/musico-linux-x86_64.tar.gz",
-            "size": 7281827,
-            "download_count": 0
-          },
-          {
-            "name": "musico-windows-x86_64.exe",
-            "browser_download_url": "https://github.com/ARYAN007H/Musico/releases/download/v0.4.0-rc2/musico-windows-x86_64.exe",
-            "size": 17244160,
-            "download_count": 1
-          },
-          {
-            "name": "Musico_0.4.0_amd64.AppImage",
-            "browser_download_url": "https://github.com/ARYAN007H/Musico/releases/download/v0.4.0-rc2/Musico_0.4.0_amd64.AppImage",
-            "size": 85719544,
-            "download_count": 6
-          },
-          {
-            "name": "Musico_0.4.0_amd64.deb",
-            "browser_download_url": "https://github.com/ARYAN007H/Musico/releases/download/v0.4.0-rc2/Musico_0.4.0_amd64.deb",
-            "size": 7521262,
-            "download_count": 5
-          },
-          {
-            "name": "Musico_0.4.0_universal.dmg",
-            "browser_download_url": "https://github.com/ARYAN007H/Musico/releases/download/v0.4.0-rc2/Musico_0.4.0_universal.dmg",
-            "size": 10237597,
-            "download_count": 5
-          },
-          {
-            "name": "Musico_0.4.0_x64-setup.exe",
-            "browser_download_url": "https://github.com/ARYAN007H/Musico/releases/download/v0.4.0-rc2/Musico_0.4.0_x64-setup.exe",
-            "size": 4234912,
-            "download_count": 1
-          },
-          {
-            "name": "SHA256SUMS.txt",
-            "browser_download_url": "https://github.com/ARYAN007H/Musico/releases/download/v0.4.0-rc2/SHA256SUMS.txt",
-            "size": 363,
-            "download_count": 0
           }
         ]
       }
