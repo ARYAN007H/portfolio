@@ -7,8 +7,11 @@
  *
  * Optional Pages secret: GITHUB_TOKEN (fine-grained / read-only public access)
  * raises the GitHub rate limit. Private and internal repos are always filtered
- * out before anything leaves this function.
+ * out before anything leaves this function. If GitHub fails on a cold cache,
+ * the bundled last-known good snapshot is served instead of an error.
  */
+
+import SNAPSHOT from './catalogue-snapshot.js';
 
 const GITHUB_USER = 'ARYAN007H';
 const EXCLUDE = new Set(['portfolio', 'homebrew-tap']);
@@ -21,6 +24,7 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   headers: {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
+    'X-Catalogue-Version': '2',
   },
 });
 
@@ -121,6 +125,31 @@ async function buildCatalogue(token) {
   return { fetchedAt: Date.now(), user: GITHUB_USER, projects };
 }
 
+function snapshotCatalogue() {
+  return {
+    fetchedAt: Date.now(),
+    user: (SNAPSHOT && SNAPSHOT.user) || GITHUB_USER,
+    projects: (SNAPSHOT && Array.isArray(SNAPSHOT.projects)) ? SNAPSHOT.projects : [],
+    stale: true,
+    fallback: true,
+  };
+}
+
+async function storeCache(cache, payload) {
+  if (!cache) return;
+  try {
+    const stored = new Response(JSON.stringify(payload), {
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        // Stored for a day so a stale copy stays available if GitHub later
+        // rate-limits us; fetchedAt above decides when to refresh.
+        'Cache-Control': 'public, max-age=86400',
+      },
+    });
+    await cache.put(new Request(CACHE_URL), stored);
+  } catch (e) { /* cache is best-effort */ }
+}
+
 export async function onRequestGet(context) {
   const { env } = context;
   const token = env && env.GITHUB_TOKEN ? env.GITHUB_TOKEN : '';
@@ -139,20 +168,18 @@ export async function onRequestGet(context) {
 
   try {
     const fresh = await buildCatalogue(token);
-    if (cache) {
-      const stored = new Response(JSON.stringify(fresh), {
-        headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-          // Stored for a day so a stale copy stays available if GitHub later
-          // rate-limits us; fetchedAt above decides when to refresh.
-          'Cache-Control': 'public, max-age=86400',
-        },
-      });
-      await cache.put(new Request(CACHE_URL), stored).catch(() => {});
-    }
+    await storeCache(cache, fresh);
     return json(fresh);
   } catch (err) {
     if (cached) return json({ ...cached, stale: true });
+    // Cold cache + GitHub unreachable/rate-limited: never break the page.
+    // Serve the bundled last-known catalogue and cache it for the normal TTL
+    // so the next request retries GitHub once the limit has cleared.
+    const fallback = snapshotCatalogue();
+    if (fallback.projects.length) {
+      await storeCache(cache, fallback);
+      return json(fallback);
+    }
     return json({ error: 'GitHub catalogue unavailable', detail: String((err && err.message) || err) }, 502);
   }
 }

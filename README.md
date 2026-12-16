@@ -31,7 +31,10 @@ A Cloudflare Pages Function mapped to `GET /api/catalogue`:
 - reads public repos via the GitHub REST API and the latest release per repo;
 - filters out forks, private/internal repos and excluded names;
 - caches the result at the edge for 5 minutes (`caches.default`), with a day-long stored copy used as a stale fallback if GitHub is rate-limited or down;
+- falls back to a bundled last-known snapshot (`functions/api/catalogue-snapshot.js`) if GitHub fails on a cold cache, so the front page never shows an empty drawer;
 - uses the optional `GITHUB_TOKEN` Pages secret (read-only public access is enough) to raise GitHub's rate limit.
+
+Add `GITHUB_TOKEN` under **Pages project → Settings → Variables and Secrets** to keep the catalogue fresh on every edge node. Without it, the function still works from its cache + snapshot, but refreshes are subject to GitHub's shared unauthenticated limit (60 requests/hour, and each build uses one per project plus one for the repo list).
 
 For local previews and non-Pages hosts, the client falls back to the public GitHub API directly, then to a `localStorage` last-good copy. The static HTML on the front page and spec sheets remains as a no-JS / offline fallback.
 
