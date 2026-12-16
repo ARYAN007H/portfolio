@@ -475,3 +475,11 @@ body.lb-open{overflow:hidden}
 .lightbox-nav.next{right:18px}
 .lightbox.single .lightbox-nav{display:none}
 @media(max-width:720px){.lightbox-nav{top:auto;bottom:20px;transform:none}}
+
+/* ---------- live catalogue states ---------- */
+.catalogue-state{
+  border:2px dashed var(--ink);background:var(--card);color:var(--ink-soft);
+  padding:28px 24px;font-size:14px;text-align:center;box-shadow:var(--shadow-sm);max-width:none;
+}
+.catalogue-state a{color:var(--cobalt-text);text-decoration:underline;font-weight:700}
+.shelf[hidden]{display:none}
