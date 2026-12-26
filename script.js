@@ -360,27 +360,123 @@
   }
   initDownloadBlock(document.querySelector('#download[data-repo]'));
 
-  /* total downloads across every release: sum of asset download_count */
-  function loadDownloadCount(el){
-    const repo = el.dataset.repo;
+  /* ============================================================
+     DOWNLOADS — totals across every release (sum of download_count).
+     Served by /api/downloads (edge-cached Pages Function) with an
+     instant bundled snapshot + localStorage, so counters never sit
+     on “—” just because GitHub rate-limits a visitor's browser.
+     ============================================================ */
+  const DL_STORE = 'aryan-downloads:v2';
+  const DL_SNAPSHOT_URL = '/assets/downloads.json';
+  const DL_API_URL = '/api/downloads';
+  let dlState = null;
+  let dlBootPromise = null;
+  const dlRequested = new Set();
+
+  function normalizeDownloads(data){
+    if(!data || typeof data !== 'object' || !data.totals || typeof data.totals !== 'object') return null;
+    const totals = {};
+    Object.keys(data.totals).forEach(k => {
+      const n = Number(data.totals[k]);
+      if(isFinite(n)) totals[String(k).toLowerCase()] = n;
+    });
+    let total = Number(data.total);
+    if(!isFinite(total)) total = Object.values(totals).reduce((s, n) => s + n, 0);
+    return {totals, total, fetchedAt: data.fetchedAt || Date.now(), stale: !!data.stale};
+  }
+  function readDlCache(){
+    try{
+      const raw = JSON.parse(localStorage.getItem(DL_STORE));
+      if(raw && raw.data) return normalizeDownloads(raw.data);
+    }catch(e){}
+    return null;
+  }
+  function saveDlCache(state){
+    try{ localStorage.setItem(DL_STORE, JSON.stringify({t: Date.now(), data: state})); }catch(e){}
+  }
+  function applyDownloadCount(el){
+    if(!dlState || !el) return false;
+    const repo = String(el.dataset.repo || '').toLowerCase();
+    if(typeof dlState.totals[repo] !== 'number') return false;
+    el.textContent = dlState.totals[repo].toLocaleString('en-GB');
+    return true;
+  }
+  function emitDownloads(){
+    if(!dlState) return;
+    document.querySelectorAll('[data-downloads][data-repo]').forEach(el => {
+      if(applyDownloadCount(el)) return;
+      ensureRepoDownload(el.dataset.repo, el);
+    });
+    document.querySelectorAll('[data-stat="totalUsers"]').forEach(el => {
+      el.textContent = dlState.total.toLocaleString('en-GB');
+    });
+  }
+  function setDownloadsState(state, persist){
+    if(!state) return;
+    dlState = state;
+    if(persist) saveDlCache(state);
+    emitDownloads();
+  }
+  async function fetchRepoDownload(repo){
+    const key = String(repo).toLowerCase();
+    /* 1 — Pages Function: single repo, server-side GitHub + snapshot fallback */
+    try{
+      const data = normalizeDownloads(await fetchJson(DL_API_URL + '?repo=' + encodeURIComponent(repo), 9000));
+      if(data && typeof data.totals[key] === 'number') return data.totals[key];
+    }catch(e){}
+    /* 2 — public GitHub API straight from the browser */
+    const res = await fetch('https://api.github.com/repos/' + repo + '/releases?per_page=100', {
+      headers: {'Accept': 'application/vnd.github+json'}, cache: 'no-store'
+    });
+    if(!res.ok) throw new Error('GitHub ' + res.status);
+    const data = await res.json();
+    if(!Array.isArray(data)) throw new Error('Unexpected GitHub payload');
+    return data.reduce((sum, rel) => sum + ((rel.assets || []).reduce((s, a) => s + (Number(a.download_count) || 0), 0)), 0);
+  }
+  function ensureRepoDownload(repo, el){
     if(!repo) return;
-    const key = 'aryan-downloads:v1:' + repo;
-    const apply = state => {
-      if(state && typeof state.total === 'number') el.textContent = state.total.toLocaleString('en-GB');
-    };
-    try{ apply(JSON.parse(localStorage.getItem(key))); }catch(e){}
-    fetch('https://api.github.com/repos/' + repo + '/releases?per_page=100', {headers: {'Accept': 'application/vnd.github+json'}})
-      .then(res => res.ok ? res.json() : Promise.reject(res.status))
-      .then(data => {
-        if(!Array.isArray(data)) return;
-        const total = data.reduce((sum, rel) => sum + ((rel.assets || []).reduce((s, a) => s + (a.download_count || 0), 0)), 0);
-        const state = {t: Date.now(), total};
-        try{ localStorage.setItem(key, JSON.stringify(state)); }catch(e){}
-        apply(state);
-      })
-      .catch(() => {});
+    const key = String(repo).toLowerCase();
+    if(applyDownloadCount(el)) return;
+    if(dlRequested.has(key)) return;
+    dlRequested.add(key);
+    fetchRepoDownload(repo).then(total => {
+      if(!dlState) dlState = {totals: {}, total: 0, fetchedAt: Date.now()};
+      const known = dlState.totals[key];
+      dlState.totals[key] = total;
+      if(typeof known !== 'number') dlState.total += total;
+      saveDlCache(dlState);
+      emitDownloads();
+    }).catch(() => { dlRequested.delete(key); });
+  }
+  function bootDownloads(){
+    if(dlBootPromise) return dlBootPromise;
+    const cached = readDlCache();
+    if(cached) setDownloadsState(cached, false);
+    dlBootPromise = (async () => {
+      /* First visit: paint from the tiny static snapshot straight away */
+      if(!dlState){
+        try{
+          const snap = normalizeDownloads(await fetchJson(DL_SNAPSHOT_URL, 5000));
+          if(snap && !dlState) setDownloadsState(snap, true);
+        }catch(e){}
+      }
+      /* Then refresh with live totals from the edge-cached Pages Function */
+      try{
+        const live = normalizeDownloads(await fetchJson(DL_API_URL, 9000));
+        if(live) setDownloadsState(live, true);
+      }catch(e){}
+      return dlState;
+    })();
+    return dlBootPromise;
+  }
+  function loadDownloadCount(el){
+    if(!el || !el.dataset.repo) return;
+    bootDownloads().then(() => {
+      if(!applyDownloadCount(el)) ensureRepoDownload(el.dataset.repo, el);
+    });
   }
   document.querySelectorAll('[data-downloads][data-repo]').forEach(loadDownloadCount);
+  if(document.querySelector('[data-stat="totalUsers"]')) bootDownloads();
 
   document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 
@@ -598,7 +694,6 @@
     if(!deck) return;
 
     const total = items.length;
-    const withDownloads = items.filter(it => it.hasAssets).length;
     const live = items.filter(it => it.homepage).length;
     const langCounts = new Map();
     items.forEach(it => langCounts.set(it.language, (langCounts.get(it.language) || 0) + 1));
@@ -612,10 +707,11 @@
     const footerCount = document.getElementById('footerCount');
     if(footerCount) footerCount.textContent = total + ' card' + (total === 1 ? '' : 's');
     setText('[data-stat="projects"]', pad2(total));
-    const dlCell = document.querySelector('[data-stat="downloads"]');
-    if(dlCell) dlCell.innerHTML = pad2(withDownloads) + '<span>/' + total + '</span>';
     setText('[data-stat="live"]', pad2(live));
     setText('[data-stat="languages"]', pad2(langs.length));
+    /* Total users = downloads across every release of every project */
+    bootDownloads();
+    if(dlState) emitDownloads();
 
     if(!items.length){
       deck.innerHTML = '<p class="catalogue-state">No public projects on GitHub right now — the drawer is empty.</p>';
