@@ -372,8 +372,10 @@ section[id]{scroll-margin-top:80px}
 @keyframes dh-bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 .spec-hero .stamp{top:90px;right:var(--pad)}
 /* hero with a frontispiece print — the screenshot fills the right-hand page */
-.spec-hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.spec-hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.spec-hero.has-art .spec-hero-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)}
 .spec-hero-copy{min-width:0}
+.spec-frontispiece[hidden]{display:none}
 .spec-frontispiece{
   position:relative;margin:0;background:var(--card);border:2px solid var(--ink);
   box-shadow:var(--shadow);padding:12px 12px 0;transform:rotate(1.2deg);
@@ -390,7 +392,7 @@ section[id]{scroll-margin-top:80px}
 .spec-frontispiece figcaption .x{color:var(--tomato-text);font-weight:700}
 .spec-hero.has-art .stamp{top:24px;right:calc(var(--pad) + 4px)}
 @media(max-width:960px){
-  .spec-hero-grid{grid-template-columns:1fr}
+  .spec-hero-grid,.spec-hero.has-art .spec-hero-grid{grid-template-columns:1fr}
   .spec-frontispiece{max-width:660px;margin:10px auto 0}
   .spec-hero.has-art .stamp{position:static;display:inline-block;margin-top:22px;transform:rotate(-8deg)}
 }

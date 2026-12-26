@@ -25,7 +25,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/spacemono-normal-400.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/caveat-normal-700.woff2">
 <link rel="stylesheet" href="../fonts.css?v=1">
-<link rel="stylesheet" href="../style.css?v=13">
+<link rel="stylesheet" href="../style.css?v=14">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 </head>
 <body class="auto-spec" data-auto-project>
@@ -49,11 +49,20 @@
 </nav>
 
 <section class="spec-hero">
-  <a class="back" href="../index.html#shelf">← Back to the drawer</a>
-  <p class="spec-kicker" id="autoKicker">Spec sheet · Open source</p>
-  <h1 class="spec-title" id="autoTitle">Loading…</h1>
-  <p class="spec-tagline" id="autoTagline">Reading this project straight from GitHub…</p>
-  <div class="spec-actions" id="autoActions"></div>
+  <div class="spec-hero-grid">
+    <div class="spec-hero-copy">
+      <a class="back" href="../index.html#shelf">← Back to the drawer</a>
+      <p class="spec-kicker" id="autoKicker">Spec sheet · Open source</p>
+      <h1 class="spec-title" id="autoTitle">Loading…</h1>
+      <p class="spec-tagline" id="autoTagline">Reading this project straight from GitHub…</p>
+      <div class="spec-actions" id="autoActions"></div>
+    </div>
+    <figure class="spec-frontispiece" id="autoFigure" hidden>
+      <span class="tape" aria-hidden="true"></span>
+      <img id="autoFigureImg" width="1200" height="630" alt="" decoding="async">
+      <figcaption><span>Repository card · via GitHub</span><span class="x">fig. 01</span></figcaption>
+    </figure>
+  </div>
   <span class="stamp cobalt" id="autoStamp">source</span>
   <div class="specs">
     <div class="srow">
@@ -61,6 +70,7 @@
       <div class="spec"><div class="k">Stars</div><div class="v" id="autoStars">—</div></div>
       <div class="spec"><div class="k">Latest release</div><div class="v" id="autoRelease">—</div></div>
       <div class="spec"><div class="k">Updated</div><div class="v" id="autoUpdated">—</div></div>
+      <div class="spec"><div class="k">Downloads</div><div class="v" id="autoDownloads" data-downloads>—</div></div>
     </div>
   </div>
 </section>
@@ -97,7 +107,7 @@
   </div>
 </footer>
 
-<script src="../projects-data.js?v=2"></script>
-<script src="../script.js?v=7"></script>
+<script src="../projects-data.js?v=3"></script>
+<script src="../script.js?v=8"></script>
 </body>
 </html>

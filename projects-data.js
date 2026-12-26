@@ -65,8 +65,8 @@ window.ARYAN_PRESS = {
       stamp: 'shipped',
       badge: 'downloads',
       pin: {
-        img: 'assets/screenshots/camdroid/viewfinder.svg', w: 1200, h: 800,
-        alt: 'CamDroid viewfinder',
+        img: 'assets/screenshots/camdroid/hero.png', w: 1248, h: 832,
+        alt: 'CamDroid viewfinder — interface mock',
         blurb: 'Your Android, reborn as a 4K webcam for Linux. ~30ms latency.'
       }
     },

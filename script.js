@@ -361,8 +361,9 @@
   initDownloadBlock(document.querySelector('#download[data-repo]'));
 
   /* total downloads across every release: sum of asset download_count */
-  document.querySelectorAll('[data-downloads][data-repo]').forEach(el => {
+  function loadDownloadCount(el){
     const repo = el.dataset.repo;
+    if(!repo) return;
     const key = 'aryan-downloads:v1:' + repo;
     const apply = state => {
       if(state && typeof state.total === 'number') el.textContent = state.total.toLocaleString('en-GB');
@@ -378,7 +379,8 @@
         apply(state);
       })
       .catch(() => {});
-  });
+  }
+  document.querySelectorAll('[data-downloads][data-repo]').forEach(loadDownloadCount);
 
   document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 
@@ -814,7 +816,19 @@
       if(sub) sub.textContent = 'Reading releases from GitHub…';
       initDownloadBlock(download);
     }
+    const autoDl = $('autoDownloads');
+    if(autoDl){ autoDl.dataset.repo = item.fullName; loadDownloadCount(autoDl); }
     const hero = document.querySelector('.spec-hero');
+    const fig = $('autoFigure');
+    const figImg = $('autoFigureImg');
+    if(fig && figImg){
+      fig.hidden = true;
+      if(hero) hero.classList.remove('has-art');
+      figImg.onload = () => { fig.hidden = false; if(hero) hero.classList.add('has-art'); };
+      figImg.onerror = () => { fig.hidden = true; if(hero) hero.classList.remove('has-art'); };
+      figImg.alt = item.title + ' — GitHub repository card';
+      figImg.src = 'https://opengraph.githubassets.com/1/' + item.fullName.split('/').map(encodeURIComponent).join('/');
+    }
     observeReveals(hero);
     observeReveals(body);
     observeStamps(hero);
