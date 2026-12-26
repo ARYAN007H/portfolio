@@ -22,7 +22,7 @@ const EXCLUDE = new Set(['portfolio', 'homebrew-tap']);
 const CURATED = new Set(['music0', 'galleria', 'chess0', 'camdroid', 'cloudy', 'archivum', 'info9', 'uni', 'ec0', 'agent-skills']);
 const TTL_MS = 15 * 60 * 1000;
 const FALLBACK_TTL_MS = 5 * 60 * 1000;
-const CACHE_BASE = 'https://aryan-press.internal/api/downloads:v1';
+const CACHE_BASE = 'https://aryan-press.internal/api/downloads:v2';
 const API = 'https://api.github.com';
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
@@ -30,7 +30,7 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   headers: {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
-    'X-Downloads-Version': '1',
+    'X-Downloads-Version': '2',
   },
 });
 
