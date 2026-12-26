@@ -371,6 +371,29 @@ section[id]{scroll-margin-top:80px}
 .download-hint:hover .dh-arrow{background:var(--tomato-deep);color:var(--on-accent)}
 @keyframes dh-bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 .spec-hero .stamp{top:90px;right:var(--pad)}
+/* hero with a frontispiece print — the screenshot fills the right-hand page */
+.spec-hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.spec-hero-copy{min-width:0}
+.spec-frontispiece{
+  position:relative;margin:0;background:var(--card);border:2px solid var(--ink);
+  box-shadow:var(--shadow);padding:12px 12px 0;transform:rotate(1.2deg);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease);z-index:1;
+}
+.spec-frontispiece:hover{transform:rotate(0) translateY(-4px);box-shadow:8px 10px 0 var(--ink)}
+.spec-frontispiece .tape{
+  position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(-2.5deg);
+  background:rgba(255,197,61,.75);border-left:2px dashed rgba(34,33,58,.25);border-right:2px dashed rgba(34,33,58,.25);
+}
+:root[data-theme="dark"] .spec-frontispiece .tape{background:rgba(255,197,61,.5)}
+.spec-frontispiece img{width:100%;height:auto;border:2px solid var(--ink);background:var(--paper-2)}
+.spec-frontispiece figcaption{display:flex;justify-content:space-between;gap:12px;padding:10px 4px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.spec-frontispiece figcaption .x{color:var(--tomato-text);font-weight:700}
+.spec-hero.has-art .stamp{top:24px;right:calc(var(--pad) + 4px)}
+@media(max-width:960px){
+  .spec-hero-grid{grid-template-columns:1fr}
+  .spec-frontispiece{max-width:660px;margin:10px auto 0}
+  .spec-hero.has-art .stamp{position:static;display:inline-block;margin-top:22px;transform:rotate(-8deg)}
+}
 .specs{border:2px solid var(--ink);background:var(--card);box-shadow:var(--shadow);margin-top:44px;transform:rotate(-.3deg)}
 .specs .srow{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:2px solid var(--ink)}
 .spec .v[data-downloads]{font-variant-numeric:tabular-nums}
