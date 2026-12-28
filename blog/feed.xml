@@ -5,8 +5,16 @@
   <link>https://blog.humon.is-a.dev/</link>
   <description>Scraps from the press floor: notes on building native apps, small web things, and the parts that don't fit on a spec sheet.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 18 Nov 2026 04:30:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 05:00:00 +0000</lastBuildDate>
   <atom:link href="https://blog.humon.is-a.dev/feed.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>A thousand downloads, no idea who you are</title>
+    <link>https://blog.humon.is-a.dev/posts/a-thousand-downloads</link>
+    <guid isPermaLink="true">https://blog.humon.is-a.dev/posts/a-thousand-downloads</guid>
+    <pubDate>Mon, 28 Dec 2026 05:00:00 +0000</pubDate>
+    <description>The counter on the spec sheets spent a week showing a dash. Fixing it meant admitting what the number actually measures.</description>
+  </item>
 
   <item>
     <title>A very honest program</title>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{if(localStorage.getItem("offcuts-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<title>A thousand downloads, no idea who you are — Offcuts</title>
+<meta name="description" content="The counter on the spec sheets spent a week showing a dash. Fixing it meant admitting what the number actually measures.">
+<meta name="theme-color" content="#FBF7ED">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Offcuts">
+<meta property="og:title" content="A thousand downloads, no idea who you are">
+<meta property="og:description" content="The counter on the spec sheets spent a week showing a dash. Fixing it meant admitting what the number actually measures.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://blog.humon.is-a.dev/posts/a-thousand-downloads">
+<meta property="og:url" content="https://blog.humon.is-a.dev/posts/a-thousand-downloads">
+<meta property="og:image" content="https://blog.humon.is-a.dev/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Offcuts — notes from Aryan™ Press">
+<meta name="twitter:image" content="https://blog.humon.is-a.dev/assets/og-card.png">
+<meta name="twitter:image:alt" content="Offcuts — notes from Aryan™ Press">
+<link rel="alternate" type="application/rss+xml" title="Offcuts — RSS" href="../feed.xml">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/fraunces-normal-400.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/fraunces-normal-900.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/spacemono-normal-400.woff2">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "A thousand downloads, no idea who you are",
+  "datePublished": "2026-12-28",
+  "author": {
+    "@type": "Person",
+    "name": "Aryan",
+    "url": "https://humon.is-a.dev/"
+  },
+  "url": "https://blog.humon.is-a.dev/posts/a-thousand-downloads",
+  "image": "https://blog.humon.is-a.dev/assets/og-card.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Aryan™ Press",
+    "url": "https://humon.is-a.dev/"
+  }
+}
+
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the writing</a>
+
+<header class="mast wrap">
+  <div class="mast-rule">
+    <span>An occasional sheet from Aryan™ Press</span>
+    <span>Sheet No. 01</span>
+    <span>India · free</span>
+  </div>
+  <div class="mast-main">
+    <a class="wordmark" href="../index.html">Offcuts<span>™</span><span class="cut">✂</span></a>
+    <p class="mast-note">scraps from<br>the press floor
+      <svg viewBox="0 0 90 18" aria-hidden="true"><path d="M2 13 C 22 4, 38 15, 58 8 S 82 4, 88 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </p>
+  </div>
+  <nav class="nav" aria-label="Primary">
+    <a href="../index.html">Writing</a>
+    <a href="../archive.html">Archive</a>
+    <a href="../colophon.html">Colophon</a>
+    <a class="push" href="https://humon.is-a.dev/">Portfolio ↗</a>
+    <a class="rss" href="../feed.xml">RSS</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">☾ lights off</button>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <header class="article-head reveal">
+    <p class="kicker">Sheet No. 01 · Correction</p>
+    <h1>A thousand downloads, <em>no idea who you are</em></h1>
+    <p class="dek">The counter on the spec sheets spent a week showing a dash. Fixing it meant admitting what the number actually measures.</p>
+    <div class="byline">
+      <span>By <b>Aryan</b></span>
+      <span><time datetime="2026-12-28">28 Dec 2026</time></span>
+      <span>8 min</span>
+      <span>Filed under: the web, numbers</span>
+    </div>
+  </header>
+
+  <div class="article">
+    <div class="prose">
+      <p>In <a href="the-catalogue-was-the-easy-part.html">the sheet about the catalogue</a>, I wrote that the page works before the network answers. That was true about the HTML. It was not true about the numbers.</p>
+
+      <p>Every spec sheet has a small downloads cell. Until this week it asked GitHub's API how many times a release asset had been fetched, straight from the visitor's browser. GitHub gives an unauthenticated address sixty requests an hour. If I was refreshing my own pages, or someone opened a handful of sheets in a row, the fetch failed quietly and the cell settled on a dash.</p>
+
+      <p>A dash is the most honest character in software. It means <em>I don't know</em>. I would rather show it than a confident zero. But after a few days of staring at it I had to admit it wasn't modesty. The numbers were sitting in GitHub's database the whole time. I just hadn't given the page a way to read them that didn't depend on the visitor's luck.</p>
+
+      <h2>A small server, <em>mostly for counting</em></h2>
+
+      <p>Cloudflare Pages, which already serves the portfolio and this blog, runs small functions next to static files. I added one: <code>/api/downloads</code>. It asks GitHub for the public projects and their releases, adds up <code>download_count</code> across every asset, and returns one JSON object. The sum happens on the server, under one address, and the result sits in an edge cache for fifteen minutes. Sixty visitors an hour no longer mean sixty calls to GitHub; they mean sixty reads of the same edge copy.</p>
+
+      <p>The pages paint from a tiny bundled snapshot first — <code>downloads.json</code>, checked into the repo — then refresh from the function and remember the fresher number in localStorage. If GitHub is unreachable when the cache is cold, the function serves the last snapshot with its date attached. A day-old number is not perfect. It is dated, and honest about being old, which is the next best thing to being current.</p>
+
+      <p>I am not going to write "it always works" again. I wrote that once and a dash made a fool of me. Since the fix went up the cells have read numbers, and when GitHub sulks the function has a snapshot to fall back on.</p>
+
+      <h2>What <em>1,047</em>&#8201; looks like</h2>
+
+      <p>The first snapshot, taken in the small hours of the 27th, totals 1,047 downloads across eleven public repos. Galleria accounts for 551; fourteen releases of a gallery app will do that. Music0 is next at 352, across sixteen releases. <a href="https://humon.is-a.dev/projects/repo?repo=zipR" target="_blank" rel="noopener">zipR</a>, a Rust archive manager whose v0.2.0 went up on Christmas Day, is already at 56. CamDroid has 49, Cloudy 25, Ec0 14. The other five repos are at zero, which is its own kind of honest.</p>
+
+      <p>Two projects account for 903 of the 1,047. I don't know what to do with that except report it. By the time I checked again, zipR had gone from 56 to 71 and the front page read 1,062. None of these numbers are frozen. They are a running total of strangers pressing a button.</p>
+
+      <aside class="margin">
+        Writing a live number into a static HTML file is its own small joke. By the time you read it, it's history.
+        <span class="mono">— dated on purpose</span>
+      </aside>
+
+      <h2>"Total users" is a <em>polite lie</em></h2>
+
+      <p>The old front-page strip had a cell called "With tear-off downloads". It counted how many projects had a release, which is a fact about my release hygiene, not about whether anyone cared. I replaced it with the total and labelled the cell <strong>Total users</strong>.</p>
+
+      <p>That label is flattering arithmetic. A download is not a user. One person who tries the AppImage, then the .deb, then the Windows installer is three "users" in that total. A mirror bot is a very loyal user. A CI job has never heard of me. "Total downloads" would be more accurate and less fun at parties. I kept "Total users" because it is the question people actually ask — does anyone use this? — and this is the nearest number I have. The honesty lives in the margin of error, not in the digits. At best, 1,062 means a few hundred people took something off GitHub and kept it. At worst it is one very keen script in a data centre. I will never know which, and that is not a bug I plan to fix.</p>
+
+      <figure class="print reveal">
+        <img src="../assets/img/total-users-cell.png" width="760" height="270" alt="The front-page strip cell reading 1,062 Total users." loading="lazy" decoding="async">
+        <figcaption><span>The cell on the front page, mid-edit. Real capture, not a mock.</span><span>Print № 03</span></figcaption>
+      </figure>
+
+      <h2>No analytics, so <em>this is the dashboard</em></h2>
+
+      <p>This blog has no analytics. Neither does the portfolio. I don't know how many people read this sheet, or which link you followed to get here. The download totals are the only quantitative feedback I get, and GitHub hands them over as a side effect of hosting releases, not because I installed a spy.</p>
+
+      <p>I used to think that was a weakness of the free-forever arrangement. Now I think it is the healthiest part. A download total is a coarse, honest signal: somebody moved a file onto their own disk. No funnel, no cohort, no retention curve to check at two in the morning. Just a number that goes up when a thing is useful enough to take with you, and stays flat when it isn't. When the counter broke I missed it more than I expected — not because there was anything to optimise, but because it was the only way the drawer told me anyone was opening it.</p>
+
+      <blockquote><p>A download is not a user. It is a stranger taking the file. That is the only part of the relationship I need to count.</p></blockquote>
+
+      <h2>If the dash comes <em>back</em></h2>
+
+      <p>The new counter can still be wrong. If GitHub is unreachable when the cache is cold, you get the snapshot and its older date. If everything fails at once, you get the dash again. But now the dash means what it was supposed to mean: <em>I don't know</em>. Not the rate limit ate your request.</p>
+
+      <p>If a number looks wrong, email me and I'll fix it. That promise is in the colophon and it applies to arithmetic too. The catalogue was the easy part. Keeping score is the second-easy part, and at least this one comes with a receipt.</p>
+
+      <p>As of this afternoon: 1,062 downloads, give or take whatever zipR does while I am editing. I have no idea who you are. Thank you for taking the file.</p>
+
+      <p class="endmark">— 30 —</p>
+      <span class="sign">— Aryan</span>
+    </div>
+
+    <aside aria-label="Margin notes">
+      <p class="margin reveal">
+        GitHub's unauthenticated limit is 60 requests an hour per IP. I learned that the way you learn a speed limit: by getting pulled over.
+        <span class="mono">— rate-limit math</span>
+      </p>
+      <p class="margin reveal">
+        A snapshot with a date on it is honest about being old. I'll take dated over confident.
+        <span class="mono">— stale but true</span>
+      </p>
+    </aside>
+
+    <div class="article-foot">
+      <span>Filed 28 Dec 2026 · 8 min read</span>
+      <span><a href="../index.html">← All sheets</a></span>
+    </div>
+  </div>
+
+  <nav class="prevnext reveal" aria-label="More sheets">
+    <a href="a-very-honest-program.html"><span>Next sheet</span><strong>A very honest program →</strong></a>
+    <a href="../archive.html"><span>Archive</span><strong>Everything, by date →</strong></a>
+  </nav>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot-top">
+    <div>
+      <h2>Offcuts</h2>
+      <p>An imprint of Aryan™ Press. Set in Fraunces &amp; Space Mono,<br>printed on pixels. Served by Cloudflare Pages.</p>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+    <div class="foot-links">
+      <a href="https://humon.is-a.dev/">Portfolio</a>
+      <a href="https://github.com/ARYAN007H" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://instagram.com/im.humon0_0" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="mailto:aryan.chaudhary.akb@gmail.com">Email</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </div>
+  <div class="fine">
+    <span>© <span id="year">2026</span> Aryan™ Press</span>
+    <span>No analytics. No cookies. No accounts.</span>
+    <span>Hand-written HTML · no build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),d=document.documentElement;
+  function paint(t){d.dataset.theme=t;b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'☀ lights on':'☾ lights off';}
+  try{paint(localStorage.getItem('offcuts-theme')==='dark'?'dark':'light');}catch(e){paint('light');}
+  b.addEventListener('click',function(){
+    var t=d.dataset.theme==='dark'?'light':'dark';
+    paint(t);try{localStorage.setItem('offcuts-theme',t);}catch(e){}
+  });
+  var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
+})();
+</script>
+
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  function show(el){ el.classList.add('in'); }
+  if(!('IntersectionObserver' in window)){ els.forEach(show); return; }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ show(e.target); io.unobserve(e.target); }
+    });
+  },{threshold:.08});
+  els.forEach(function(el){
+    if(el.getBoundingClientRect().top < window.innerHeight){ el.classList.add('instant'); show(el); }
+    else { io.observe(el); }
+  });
+})();
+</script>
+</body>
+</html>
