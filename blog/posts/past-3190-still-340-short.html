@@ -32,7 +32,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/fraunces-normal-400.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/fraunces-normal-900.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/spacemono-normal-400.woff2">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -246,20 +246,6 @@
 
       <p>Stockfish is still stronger. That is useful. A ceiling you can measure is a direction. The engine still has no manners. The number is just larger, and still often negative when I deserve it.</p>
 
-      <h2>Straight <em>answers</em></h2>
-
-      <h3>What is Chess0?</h3>
-      <p>A chess engine written from scratch. The current engine is Rust, compiled to WebAssembly SIMD128 in the browser and AVX2 on the desktop. Play it at <a href="https://openchess0.pages.dev" target="_blank" rel="noopener">openchess0.pages.dev</a>. Source: <a href="https://github.com/ARYAN007H/chess0" target="_blank" rel="noopener">ARYAN007H/chess0</a>.</p>
-
-      <h3>How strong is Chess0?</h3>
-      <p>In the 160-game gauntlet it beat Stockfish capped at <code>UCI_Elo=3190</code> by +34.9 ± 80.6 Elo, and stayed about 340 Elo short of unrestricted one-thread Stockfish. The honest anchor is around 3240 CCRL Blitz. That is not an official CCRL rating yet.</p>
-
-      <h3>Did Chess0 beat Stockfish?</h3>
-      <p>It beat Stockfish at <code>UCI_Elo=3000</code> and at Stockfish's 3190 strength cap. Against full unrestricted Stockfish the score was 0 wins, 15 losses, 5 draws.</p>
-
-      <h3>How fast is Chess0 in the browser?</h3>
-      <p>WASM SIMD128 crossed 2.03 M/s with the 10.23M net and 2.41 M/s with the 6.30M net. Native AVX2 from the starting position reached 4.46 M/s and 4.67 M/s.</p>
-
       <p class="endmark">— 30 —</p>
       <span class="sign">— Aryan</span>
     </div>
@@ -286,6 +272,18 @@
     <a href="../archive.html"><span>Archive</span><strong>Everything, by date →</strong></a>
   </nav>
 </main>
+
+<section class="answers wrap" id="answers" aria-labelledby="answers-h">
+  <h2 id="answers-h">Straight <em>answers</em></h2>
+  <h3>What is Chess0?</h3>
+  <p>A chess engine written from scratch. The current engine is Rust, compiled to WebAssembly SIMD128 in the browser and AVX2 on the desktop. Play it at <a href="https://openchess0.pages.dev" target="_blank" rel="noopener">openchess0.pages.dev</a>. Source: <a href="https://github.com/ARYAN007H/chess0" target="_blank" rel="noopener">ARYAN007H/chess0</a>.</p>
+  <h3>How strong is Chess0?</h3>
+  <p>In the 160-game gauntlet it beat Stockfish capped at <code>UCI_Elo=3190</code> by +34.9 ± 80.6 Elo, and stayed about 340 Elo short of unrestricted one-thread Stockfish. The honest anchor is around 3240 CCRL Blitz. That is not an official CCRL rating yet.</p>
+  <h3>Did Chess0 beat Stockfish?</h3>
+  <p>It beat Stockfish at <code>UCI_Elo=3000</code> and at Stockfish's 3190 strength cap. Against full unrestricted Stockfish the score was 0 wins, 15 losses, 5 draws.</p>
+  <h3>How fast is Chess0 in the browser?</h3>
+  <p>WASM SIMD128 crossed 2.03 M/s with the 10.23M net and 2.41 M/s with the 6.30M net. Native AVX2 from the starting position reached 4.46 M/s and 4.67 M/s.</p>
+</section>
 
 <footer class="foot wrap">
   <div class="foot-top">
