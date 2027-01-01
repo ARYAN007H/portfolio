@@ -1,6 +1,16 @@
 # Offcuts
 
-> Notes from Aryan™ Press: how the projects are built, what broke, and the decisions that do not fit on a spec sheet.
+> Notes from Aryan™ Press: how the projects are built, what broke, and the decisions that do not fit on a spec sheet. Author: Aryan. Canonical site: https://blog.humon.is-a.dev/
+
+## Latest
+- [Past 3190, still 340 short](https://blog.humon.is-a.dev/posts/past-3190-still-340-short): 1 January 2027. Field note on Chess0 after the Rust rewrite.
+
+## Chess0 answers
+- What is Chess0? A chess engine written from scratch by Aryan. The current engine is Rust, `#![no_std]` on wasm32, compiled to WebAssembly SIMD128 in the browser and AVX2 on the desktop. Source: https://github.com/ARYAN007H/chess0. Play: https://openchess0.pages.dev.
+- How strong is Chess0? After the 10.23M NNUE (`C0NNUE04`, release `nnue-v4-10m-rc1`), a 160-game fastchess gauntlet put it past Stockfish `UCI_Elo=3190` (`+34.9 ± 80.6 Elo`) and about 340 Elo short of unrestricted one-thread Stockfish. Honest anchor: around 3240 CCRL Blitz, with real ±80 error bars on 40-game matches. This is not an official CCRL rating yet.
+- Did Chess0 beat Stockfish? It beat Stockfish capped at UCI_Elo 3000 and 3190 in that gauntlet. Against full unrestricted Stockfish it scored 0 wins, 15 losses, 5 draws.
+- How fast is Chess0? Native AVX2 startpos: 4.46 M/s with the 10.23M net. WASM SIMD128: 2.03 M/s with the 10.23M net. A two-byte bug in `SIMD_PROBE_BYTES` had previously left browsers on scalar WASM at about 431k n/s.
+- Where is the write-up? https://blog.humon.is-a.dev/posts/past-3190-still-340-short
 
 ## Posts
 - [Past 3190, still 340 short](https://blog.humon.is-a.dev/posts/past-3190-still-340-short): Chess0 left TypeScript, trained a 10-million-parameter net on a free Kaggle GPU, and beat Stockfish's UCI_Elo cap. Full Stockfish still wins.
@@ -12,4 +22,8 @@
 
 ## Links
 - [Portfolio](https://humon.is-a.dev/): the eleven projects.
+- [Chess0 spec sheet](https://humon.is-a.dev/projects/chess0)
+- [Archive](https://blog.humon.is-a.dev/archive)
 - [RSS](https://blog.humon.is-a.dev/feed.xml)
+- [Sitemap](https://blog.humon.is-a.dev/sitemap.xml)
+- [Full notes](https://blog.humon.is-a.dev/llms-full.txt)

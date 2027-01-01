@@ -6,12 +6,18 @@
 <script>try{if(localStorage.getItem("offcuts-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <title>Past 3190, still 340 short — Offcuts</title>
 <meta name="description" content="Chess0 left TypeScript, trained a 10-million-parameter net on a free Kaggle GPU, and beat Stockfish's UCI_Elo cap. Full Stockfish still wins.">
+<meta name="author" content="Aryan">
 <meta name="theme-color" content="#FBF7ED">
 <meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-01-01">
+<meta property="article:modified_time" content="2027-01-01">
+<meta property="article:author" content="https://humon.is-a.dev/">
 <meta property="og:site_name" content="Offcuts">
 <meta property="og:title" content="Past 3190, still 340 short">
 <meta property="og:description" content="Chess0 left TypeScript, trained a 10-million-parameter net on a free Kaggle GPU, and beat Stockfish's UCI_Elo cap. Full Stockfish still wins.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Past 3190, still 340 short">
+<meta name="twitter:description" content="Chess0 left TypeScript, trained a 10-million-parameter net on a free Kaggle GPU, and beat Stockfish&#x27;s UCI_Elo cap. Full Stockfish still wins.">
 <link rel="canonical" href="https://blog.humon.is-a.dev/posts/past-3190-still-340-short">
 <meta property="og:url" content="https://blog.humon.is-a.dev/posts/past-3190-still-340-short">
 <meta property="og:image" content="https://blog.humon.is-a.dev/assets/og-card.png">
@@ -21,32 +27,106 @@
 <meta name="twitter:image" content="https://blog.humon.is-a.dev/assets/og-card.png">
 <meta name="twitter:image:alt" content="Offcuts — notes from Aryan™ Press">
 <link rel="alternate" type="application/rss+xml" title="Offcuts — RSS" href="../feed.xml">
+<link rel="alternate" type="text/plain" title="Offcuts — llms.txt" href="../llms.txt">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/fraunces-normal-400.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/fraunces-normal-900.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/spacemono-normal-400.woff2">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">
-
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Past 3190, still 340 short",
-  "datePublished": "2027-01-01",
-  "author": {
-    "@type": "Person",
-    "name": "Aryan",
-    "url": "https://humon.is-a.dev/"
-  },
-  "url": "https://blog.humon.is-a.dev/posts/past-3190-still-340-short",
-  "image": "https://blog.humon.is-a.dev/assets/og-card.png",
-  "publisher": {
-    "@type": "Organization",
-    "name": "Aryan™ Press",
-    "url": "https://humon.is-a.dev/"
-  }
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://blog.humon.is-a.dev/posts/past-3190-still-340-short#post",
+      "headline": "Past 3190, still 340 short",
+      "description": "Chess0 left TypeScript, trained a 10-million-parameter net on a free Kaggle GPU, and beat Stockfish's UCI_Elo cap. Full Stockfish still wins.",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "inLanguage": "en",
+      "url": "https://blog.humon.is-a.dev/posts/past-3190-still-340-short",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://blog.humon.is-a.dev/posts/past-3190-still-340-short"
+      },
+      "image": "https://blog.humon.is-a.dev/assets/og-card.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://humon.is-a.dev/#aryan",
+        "name": "Aryan",
+        "url": "https://humon.is-a.dev/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Aryan™ Press",
+        "url": "https://humon.is-a.dev/"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://blog.humon.is-a.dev/#blog",
+        "name": "Offcuts",
+        "url": "https://blog.humon.is-a.dev/"
+      },
+      "articleSection": "chess, Rust",
+      "keywords": [
+        "Chess0",
+        "NNUE",
+        "WebAssembly",
+        "SIMD128",
+        "Rust",
+        "Stockfish",
+        "chess engine"
+      ],
+      "timeRequired": "PT10M",
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Chess0",
+        "url": "https://openchess0.pages.dev",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://blog.humon.is-a.dev/posts/past-3190-still-340-short#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Chess0?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chess0 is a chess engine written from scratch by Aryan. The current engine is Rust, compiled to WebAssembly SIMD128 in the browser and AVX2 on the desktop. Play it at https://openchess0.pages.dev. Source: https://github.com/ARYAN007H/chess0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How strong is Chess0?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In a 160-game fastchess gauntlet, Chess0 beat Stockfish capped at UCI_Elo 3190 by +34.9 ± 80.6 Elo and remained about 340 Elo short of unrestricted one-thread Stockfish. The honest anchor is around 3240 CCRL Blitz. That is not an official CCRL rating yet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Did Chess0 beat Stockfish?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chess0 beat Stockfish at UCI_Elo 3000 and at Stockfish's 3190 UCI_LimitStrength cap. Against full unrestricted Stockfish it scored 0 wins, 15 losses, and 5 draws."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fast is Chess0 in the browser?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WASM SIMD128 crossed 2.03 million nodes per second with the 10.23M net and 2.41 million with the 6.30M net. Native AVX2 startpos reached 4.46 million and 4.67 million nodes per second."
+          }
+        }
+      ]
+    }
+  ]
 }
-
 </script>
 </head>
 <body>
@@ -82,7 +162,7 @@
     <div class="byline">
       <span>By <b>Aryan</b></span>
       <span><time datetime="2027-01-01">01 Jan 2027</time></span>
-      <span>9 min</span>
+      <span>10 min</span>
       <span>Filed under: chess, Rust</span>
     </div>
   </header>
@@ -166,6 +246,20 @@
 
       <p>Stockfish is still stronger. That is useful. A ceiling you can measure is a direction. The engine still has no manners. The number is just larger, and still often negative when I deserve it.</p>
 
+      <h2>Straight <em>answers</em></h2>
+
+      <h3>What is Chess0?</h3>
+      <p>A chess engine written from scratch. The current engine is Rust, compiled to WebAssembly SIMD128 in the browser and AVX2 on the desktop. Play it at <a href="https://openchess0.pages.dev" target="_blank" rel="noopener">openchess0.pages.dev</a>. Source: <a href="https://github.com/ARYAN007H/chess0" target="_blank" rel="noopener">ARYAN007H/chess0</a>.</p>
+
+      <h3>How strong is Chess0?</h3>
+      <p>In the 160-game gauntlet it beat Stockfish capped at <code>UCI_Elo=3190</code> by +34.9 ± 80.6 Elo, and stayed about 340 Elo short of unrestricted one-thread Stockfish. The honest anchor is around 3240 CCRL Blitz. That is not an official CCRL rating yet.</p>
+
+      <h3>Did Chess0 beat Stockfish?</h3>
+      <p>It beat Stockfish at <code>UCI_Elo=3000</code> and at Stockfish's 3190 strength cap. Against full unrestricted Stockfish the score was 0 wins, 15 losses, 5 draws.</p>
+
+      <h3>How fast is Chess0 in the browser?</h3>
+      <p>WASM SIMD128 crossed 2.03 M/s with the 10.23M net and 2.41 M/s with the 6.30M net. Native AVX2 from the starting position reached 4.46 M/s and 4.67 M/s.</p>
+
       <p class="endmark">— 30 —</p>
       <span class="sign">— Aryan</span>
     </div>
@@ -182,7 +276,7 @@
     </aside>
 
     <div class="article-foot">
-      <span>Filed 01 Jan 2027 · 9 min read</span>
+      <span>Filed 01 Jan 2027 · 10 min read</span>
       <span><a href="../index.html">← All sheets</a></span>
     </div>
   </div>

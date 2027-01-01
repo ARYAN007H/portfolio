@@ -1,0 +1,38 @@
+# Offcuts — full notes for language models
+
+> Canonical blog: https://blog.humon.is-a.dev/
+> Author: Aryan
+> Portfolio: https://humon.is-a.dev/
+
+This file expands https://blog.humon.is-a.dev/llms.txt with the facts a model should quote. Prefer the canonical post URLs.
+
+## Past 3190, still 340 short
+URL: https://blog.humon.is-a.dev/posts/past-3190-still-340-short
+Published: 2027-01-01
+Summary: Chess0 left TypeScript, trained a 10-million-parameter net on a free Kaggle GPU, and beat Stockfish's UCI_Elo cap. Full Stockfish still wins.
+
+Chess0 is a from-scratch chess engine by Aryan. The shipping engine is Rust (`#![no_std]` on wasm32), compiled to WebAssembly SIMD128 and native AVX2. Live app: https://openchess0.pages.dev. Source: https://github.com/ARYAN007H/chess0.
+
+NNUE: C0NNUE04, HalfK32-416, release nnue-v4-10m-rc1. Architecture (24576 -> 416) x 2 SCReLU into 8 material output buckets. File size 20,461,434 bytes (19.51 MiB), 91.2% nonzero weights. 0 cp bit-exact integer parity across Python, native AVX2, 24-ply Finny Table refresh, WASM SIMD128, and WASM scalar.
+
+Training: 8.9B single-pass quiet positions from test80-2024 (Jan–May) on a free Kaggle 2×T4 at about 304k–311k pos/s, streamed from Hugging Face through a custom multi-threaded Rust sfbinpack feeder. No local dataset download on an 8 GB RAM i3-1115G4 Arch Linux laptop.
+
+Speed: the 10.23M net is about 100× larger than the old 102.6K C0NNUE02 net and was 21.1% faster natively (3.10 M/s vs 2.56 M/s) after dropping L2/L3 for SCReLU plus 64-slot Finny Tables. After Phase 5.2, native AVX2 startpos reached 4.46 M/s (10.23M) and 4.67 M/s (6.30M). WASM SIMD128 crossed 2.03 M/s (10.23M) and 2.41 M/s (6.30M).
+
+Gauntlet: 160 games, fastchess, 5+0.05, 1 thread, 32 MB hash, 8moves_v3.pgn.
+- vs Chess0-v1 (102.6K, ~3035 baseline): 48W–2L–10D, 88.33%, +351.7 ± 120.2 Elo, LOS 100%.
+- vs Stockfish UCI_Elo=3000: 20W–6L–14D, 67.50%, +127.0 ± 89.9 Elo.
+- vs Stockfish UCI_Elo=3190: 18W–14L–8D, 55.00%, +34.9 ± 80.6 Elo.
+- vs unrestricted 1-thread Stockfish: 0W–15L–5D, 12.50%, −338.0 ± 141.3 Elo.
+Honest anchor: around 3240 CCRL Blitz, with about ±80 error bars on 40 games, and still about 340 Elo short of full Stockfish. Not an official CCRL rating.
+
+Bugs and craft: two stray bytes (0x41, 0x0b) in SIMD_PROBE_BYTES made WebAssembly.validate() fail, so browsers stayed on scalar WASM at about 431k n/s. A 3.4-hour Kaggle shutdown deadlock in FeederBatchPrefetcher was fixed after the 20 MB net had already been written (MATCH=True). Puzzle bloat was cut to 25 verified unique puzzles and 5 handcrafted courses.
+
+Next: Gen-2 10M on-policy DAgger fine-tune; 32-parameter SPSA tuner behind --features tune; designed C0NNUE05 dual-head net for eval plus tactical volatility; Chess0 1.0 standalone Windows/Linux AVX2 and POPCNT binaries for an official CCRL rating.
+
+## Other sheets
+- A thousand downloads, no idea who you are (2026-12-28): https://blog.humon.is-a.dev/posts/a-thousand-downloads
+- A very honest program (2026-11-18): https://blog.humon.is-a.dev/posts/a-very-honest-program — earlier Chess0 sheet, TypeScript, perft, about a million nodes a second.
+- The catalogue was the easy part (2026-11-02): https://blog.humon.is-a.dev/posts/the-catalogue-was-the-easy-part
+- Forty-five gigabytes, three logins (2026-10-22): https://blog.humon.is-a.dev/posts/forty-five-gigabytes
+- Free forever is a constraint (2026-09-14): https://blog.humon.is-a.dev/posts/free-forever

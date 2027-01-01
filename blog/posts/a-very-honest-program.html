@@ -6,12 +6,18 @@
 <script>try{if(localStorage.getItem("offcuts-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <title>A very honest program — Offcuts</title>
 <meta name="description" content="A chess engine will not pretend your move was good. Notes on perft, a million nodes a second, and the comfort of being told you're wrong.">
+<meta name="author" content="Aryan">
 <meta name="theme-color" content="#FBF7ED">
 <meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-18">
+<meta property="article:modified_time" content="2027-01-01">
+<meta property="article:author" content="https://humon.is-a.dev/">
 <meta property="og:site_name" content="Offcuts">
 <meta property="og:title" content="A very honest program">
-<meta property="og:description" content="A chess engine will not pretend your move was good.">
+<meta property="og:description" content="A chess engine will not pretend your move was good. Notes on perft, a million nodes a second, and the comfort of being told you're wrong.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A very honest program">
+<meta name="twitter:description" content="A chess engine will not pretend your move was good. Notes on perft, a million nodes a second, and the comfort of being told you&#x27;re wrong.">
 <link rel="canonical" href="https://blog.humon.is-a.dev/posts/a-very-honest-program">
 <meta property="og:url" content="https://blog.humon.is-a.dev/posts/a-very-honest-program">
 <meta property="og:image" content="https://blog.humon.is-a.dev/assets/og-card.png">
@@ -21,32 +27,59 @@
 <meta name="twitter:image" content="https://blog.humon.is-a.dev/assets/og-card.png">
 <meta name="twitter:image:alt" content="Offcuts — notes from Aryan™ Press">
 <link rel="alternate" type="application/rss+xml" title="Offcuts — RSS" href="../feed.xml">
+<link rel="alternate" type="text/plain" title="Offcuts — llms.txt" href="../llms.txt">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/fraunces-normal-400.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/fraunces-normal-900.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/spacemono-normal-400.woff2">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">
-
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
+  "@id": "https://blog.humon.is-a.dev/posts/a-very-honest-program#post",
   "headline": "A very honest program",
+  "description": "A chess engine will not pretend your move was good. Notes on perft, a million nodes a second, and the comfort of being told you're wrong.",
   "datePublished": "2026-11-18",
+  "dateModified": "2027-01-01",
+  "inLanguage": "en",
+  "url": "https://blog.humon.is-a.dev/posts/a-very-honest-program",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blog.humon.is-a.dev/posts/a-very-honest-program"
+  },
+  "image": "https://blog.humon.is-a.dev/assets/og-card.png",
   "author": {
     "@type": "Person",
+    "@id": "https://humon.is-a.dev/#aryan",
     "name": "Aryan",
     "url": "https://humon.is-a.dev/"
   },
-  "url": "https://blog.humon.is-a.dev/posts/a-very-honest-program",
-  "image": "https://blog.humon.is-a.dev/assets/og-card.png",
   "publisher": {
     "@type": "Organization",
     "name": "Aryan™ Press",
     "url": "https://humon.is-a.dev/"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://blog.humon.is-a.dev/#blog",
+    "name": "Offcuts",
+    "url": "https://blog.humon.is-a.dev/"
+  },
+  "articleSection": "chess, TypeScript",
+  "keywords": [
+    "Chess0",
+    "chess engine",
+    "perft",
+    "TypeScript"
+  ],
+  "timeRequired": "PT6M",
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Chess0",
+    "url": "https://humon.is-a.dev/projects/chess0"
   }
 }
-
 </script>
 </head>
 <body>
@@ -132,6 +165,8 @@
       <p>I keep coming back to this project because it's the one that can't be faked. The UI can be pretty and the README can be confident, but the engine either finds the mate or it doesn't. There's a relief in that. Most of the things I build are judged by whether they feel right. This one is judged by whether it is right.</p>
 
       <p>It is not always right. But it is never polite about it.</p>
+
+      <p>January 2027: the NNUE shipped, and the engine is Rust now. The later sheet is <a href="past-3190-still-340-short.html">Past 3190, still 340 short</a>.</p>
 
       <p class="endmark">— 30 —</p>
       <span class="sign">— Aryan</span>

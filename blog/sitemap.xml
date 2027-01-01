@@ -2,11 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://blog.humon.is-a.dev/</loc><lastmod>2027-01-01</lastmod><priority>1.0</priority></url>
   <url><loc>https://blog.humon.is-a.dev/archive</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://blog.humon.is-a.dev/colophon</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://blog.humon.is-a.dev/posts/past-3190-still-340-short</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://blog.humon.is-a.dev/colophon</loc><lastmod>2027-01-01</lastmod><priority>0.6</priority></url>
+  <url><loc>https://blog.humon.is-a.dev/posts/past-3190-still-340-short</loc><lastmod>2027-01-01</lastmod><priority>0.9</priority></url>
   <url><loc>https://blog.humon.is-a.dev/posts/a-thousand-downloads</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://blog.humon.is-a.dev/posts/a-very-honest-program</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://blog.humon.is-a.dev/posts/a-very-honest-program</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://blog.humon.is-a.dev/posts/the-catalogue-was-the-easy-part</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://blog.humon.is-a.dev/posts/forty-five-gigabytes</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://blog.humon.is-a.dev/posts/free-forever</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://blog.humon.is-a.dev/llms.txt</loc><lastmod>2027-01-01</lastmod><priority>0.5</priority></url>
+  <url><loc>https://blog.humon.is-a.dev/feed.xml</loc><lastmod>2027-01-01</lastmod><priority>0.5</priority></url>
 </urlset>

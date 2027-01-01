@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>try{if(localStorage.getItem("aryan-v2-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <title>Chess0 — Spec Sheet · Aryan™ Press</title>
-<meta name="description" content="A chess engine written 100% from scratch in TypeScript — playing in your browser at over a million nodes per second.">
+<meta name="description" content="A from-scratch Rust chess engine with a custom NNUE — WebAssembly SIMD128 in the browser, past 2 million nodes a second.">
 <meta name="theme-color" content="#FBF7ED">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aryan™ Press">
 <meta property="og:title" content="Chess0 — Spec Sheet · Aryan™ Press">
-<meta property="og:description" content="A chess engine written 100% from scratch in TypeScript — playing in your browser at over a million nodes per second.">
+<meta property="og:description" content="A from-scratch Rust chess engine with a custom NNUE — WebAssembly SIMD128 in the browser, past 2 million nodes a second.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chess0 — Spec Sheet · Aryan™ Press">
+<meta name="twitter:description" content="A from-scratch Rust chess engine with a custom NNUE — WebAssembly SIMD128 in the browser, past 2 million nodes a second.">
 <link rel="canonical" href="https://humon.is-a.dev/projects/chess0">
 <meta property="og:url" content="https://humon.is-a.dev/projects/chess0">
 <meta property="og:image" content="https://humon.is-a.dev/assets/og-card.png">
@@ -27,7 +29,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "Chess0",
-      "description": "A chess engine written 100% from scratch in TypeScript — playing in your browser at over a million nodes per second.",
+      "description": "A from-scratch Rust chess engine with a custom NNUE — WebAssembly SIMD128 in the browser, past 2 million nodes a second.",
       "url": "https://humon.is-a.dev/projects/chess0",
       "image": "https://humon.is-a.dev/assets/og-card.png",
       "applicationCategory": "GameApplication",
@@ -47,9 +49,11 @@
         "priceCurrency": "INR"
       },
       "sameAs": [
-        "https://github.com/ARYAN007H/chess0"
+        "https://github.com/ARYAN007H/chess0",
+        "https://openchess0.pages.dev"
       ],
-      "operatingSystem": "Web"
+      "operatingSystem": "Web",
+      "programmingLanguage": "Rust"
     },
     {
       "@type": "BreadcrumbList",
@@ -105,10 +109,10 @@
       <a class="back" href="../index.html#shelf">← Back to the drawer</a>
       <p class="spec-kicker" data-kicker="Engine · Web">Spec sheet · Engine · Web</p>
       <h1 class="spec-title">Chess0</h1>
-      <p class="spec-tagline">A chess engine written 100% from scratch in TypeScript — playing in your browser at over a million nodes per second.</p>
+      <p class="spec-tagline">A from-scratch Rust chess engine with a custom NNUE — WebAssembly SIMD128 in the browser, past 2 million nodes a second.</p>
       <div class="spec-actions">
         <a class="btn primary" href="https://github.com/ARYAN007H/chess0" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn cobalt" href="https://aryan007h.github.io/chess0/" target="_blank" rel="noopener">▶ Live demo ↗</a>
+        <a class="btn cobalt" href="https://openchess0.pages.dev" target="_blank" rel="noopener">▶ Live demo ↗</a>
       </div>
     </div>
     <figure class="spec-frontispiece">
@@ -120,10 +124,10 @@
   <span class="stamp cobalt">source</span>
   <div class="specs">
     <div class="srow">
-      <div class="spec"><div class="k">Language</div><div class="v">TypeScript</div></div>
+      <div class="spec"><div class="k">Language</div><div class="v">Rust</div></div>
       <div class="spec"><div class="k">Stars</div><div class="v">★ 0</div></div>
       <div class="spec"><div class="k">Latest release</div><div class="v">—</div></div>
-      <div class="spec"><div class="k">Updated</div><div class="v">Nov 2026</div></div>
+      <div class="spec"><div class="k">Updated</div><div class="v">Jan 2027</div></div>
       <div class="spec"><div class="k">Downloads</div><div class="v" data-downloads data-repo="ARYAN007H/chess0">—</div></div>
     </div>
   </div>
@@ -132,22 +136,23 @@
 <main class="spec-body" id="content">
   <div>
     <h2>About <em>this one</em></h2>
-    <p class="reveal">No chess.js. No engine libraries. Every rule of chess — castling, en passant, pins, the fifty-move rule — plus three generations of alpha-beta search, written from zero and verified move by move.</p>
-<p class="reveal">It runs in a Web Worker at ~1M+ nps, with a self-play tuning loop and a trained NNUE in the pipeline. Play it live in the browser — no install, no download, just the engine.</p>
+    <p class="reveal">No chess.js. No engine libraries. Chess0 started as a from-scratch engine and is now Rust: <code>#![no_std]</code> on wasm32, compiled to WebAssembly SIMD128 in the browser and AVX2 on the desktop.</p>
+<p class="reveal">The current net is a 10.23M-parameter NNUE. WASM SIMD128 crossed 2.03 million nodes a second. In a 160-game gauntlet it beat Stockfish's 3190 UCI_Elo cap and stayed about 340 Elo short of full Stockfish. Play it live — no install, no account. The write-up is <a href="https://blog.humon.is-a.dev/posts/past-3190-still-340-short">Past 3190, still 340 short</a>.</p>
     <h2 style="margin-top:40px">What's <em>in it</em></h2>
     <ul class="feat"><li class="reveal">From-scratch rules, move generation, evaluation &amp; search</li>
-<li class="reveal">~1M+ nodes/sec in a Web Worker — doesn&#x27;t block the UI</li>
-<li class="reveal">Perft-verified correctness, with a test suite</li>
-<li class="reveal">Self-play tuning loop + NNUE training pipeline</li></ul>
+<li class="reveal">WASM SIMD128 past 2.03M nps, native AVX2 at 4.46M nps</li>
+<li class="reveal">Custom NNUE with bit-exact integer eval across native and WASM</li>
+<li class="reveal">SharedArrayBuffer workers, Lichess Cloud Eval and Syzygy caching</li></ul>
     <h2 style="margin-top:40px">Made <em>with</em></h2>
-    <div class="chips"><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Web Workers</span><span class="chip">NNUE</span></div>
-    <p style="margin-top:28px"><a class="btn" href="https://github.com/ARYAN007H/chess0" target="_blank" rel="noopener">Read the full README ↗</a></p>
+    <div class="chips"><span class="chip">Rust</span><span class="chip">WebAssembly</span><span class="chip">SIMD128</span><span class="chip">AVX2</span><span class="chip">NNUE</span></div>
+    <p style="margin-top:28px"><a class="btn" href="https://github.com/ARYAN007H/chess0" target="_blank" rel="noopener">Read the full README ↗</a>
+    <a class="btn" href="https://blog.humon.is-a.dev/posts/past-3190-still-340-short">Read the Offcuts sheet ↗</a></p>
   </div>
   <aside>
     <div class="slips" id="download" data-repo="ARYAN007H/chess0">
       <h3>✂ Take one home</h3>
       <p class="sub">No packaged build — it runs live.</p>
-      <div class="slip empty">Runs live in the browser — no download needed.<br><a href="https://aryan007h.github.io/chess0/" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">Open the live demo ↗</a><br><br>Or clone it:<br><code>git clone https://github.com/ARYAN007H/chess0.git</code></div>
+      <div class="slip empty">Runs live in the browser — no download needed.<br><a href="https://openchess0.pages.dev" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">Open the live demo ↗</a><br><br>Or clone it:<br><code>git clone https://github.com/ARYAN007H/chess0.git</code></div>
       <p class="fine">0 release(s) · latest — (—)<br>Source: https://github.com/ARYAN007H/chess0</p>
     </div>
   </aside>
@@ -185,7 +190,7 @@
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Print viewer"><button class="lightbox-x" aria-label="Close">×</button><button class="lightbox-nav prev" aria-label="Previous print">←</button><button class="lightbox-nav next" aria-label="Next print">→</button><img alt="Print enlarged"><p class="lightbox-cap"></p></div>
-<script src="../projects-data.js?v=3"></script>
+<script src="../projects-data.js?v=4"></script>
 <script src="../script.js?v=9"></script>
 </body>
 </html>

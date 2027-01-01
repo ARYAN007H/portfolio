@@ -47,14 +47,14 @@ window.ARYAN_PRESS = {
     chess0: {
       name: 'Chess0',
       slug: 'chess0',
-      blurb: 'A chess engine written 100% from scratch in TypeScript — playing in your browser at over a million nodes per second.',
-      tags: 'TypeScript',
+      blurb: 'A from-scratch Rust chess engine with a custom NNUE — WebAssembly SIMD128 in the browser, past 2 million nodes a second.',
+      tags: 'Rust',
       stamp: 'source',
       badge: 'live',
       pin: {
         img: 'assets/screenshots/chess0/poster.jpg', w: 900, h: 563,
         alt: 'Chess0 gameplay',
-        blurb: 'A chess engine from scratch, at 1M+ nodes a second, in your browser.'
+        blurb: 'A from-scratch Rust chess engine, past 2M nodes a second in the browser.'
       }
     },
     CamDroid: {

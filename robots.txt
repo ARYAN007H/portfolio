@@ -3,3 +3,5 @@ Disallow: /s/
 Allow: /
 
 Sitemap: https://humon.is-a.dev/sitemap.xml
+Sitemap: https://humon.is-a.dev/sitemap-index.xml
+Sitemap: https://blog.humon.is-a.dev/sitemap.xml

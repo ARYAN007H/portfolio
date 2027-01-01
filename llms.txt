@@ -6,7 +6,7 @@
 The catalogue is generated live from public, non-fork, non-archived repositories at https://github.com/ARYAN007H — new projects appear automatically, and delisted, private or archived ones drop off.
 - [Archivum](https://humon.is-a.dev/projects/archivum): A free digital library of thousands of books — Project Gutenberg + Internet Archive, displayed beautifully.
 - [CamDroid](https://humon.is-a.dev/projects/camdroid): Turn your Android device into a high-performance, ultra-low-latency virtual webcam & microphone for Linux.
-- [Chess0](https://humon.is-a.dev/projects/chess0): A chess engine written 100% from scratch in TypeScript — playing in your browser at over a million nodes per second.
+- [Chess0](https://humon.is-a.dev/projects/chess0): A from-scratch Rust chess engine with a custom NNUE, compiled to WebAssembly SIMD128 and native AVX2. Live at https://openchess0.pages.dev. Source: https://github.com/ARYAN007H/chess0.
 - [Cloudy](https://humon.is-a.dev/projects/cloudy): Connect the free 15GB+ you get with each Google account into one place.
 - [Ec0](https://humon.is-a.dev/projects/ec0): Android ↔ Linux continuity that moves like one machine — clipboard, screen mirroring & extended display over a post-quantum lane.
 - [Galleria](https://humon.is-a.dev/projects/galleria): A gallery, darkroom and print atelier — native on desktop and Android, zero bloat.
@@ -17,7 +17,15 @@ The catalogue is generated live from public, non-fork, non-archived repositories
 
 ## Writing
 - [Offcuts](https://blog.humon.is-a.dev/): notes on building the projects — decisions, bugs and the unglamorous parts.
-- [RSS](https://blog.humon.is-a.dev/feed.xml)
+- [Past 3190, still 340 short](https://blog.humon.is-a.dev/posts/past-3190-still-340-short): 1 Jan 2027. Chess0 left TypeScript, trained a 10.23M-parameter NNUE, crossed 2.03M nps in WebAssembly SIMD128, and beat Stockfish's 3190 UCI_Elo cap. Full Stockfish still wins. Honest anchor: about 3240 CCRL Blitz.
+- [A thousand downloads, no idea who you are](https://blog.humon.is-a.dev/posts/a-thousand-downloads): 28 Dec 2026. The spec-sheet download counter, and why “Total users” is really a download count.
+- [A very honest program](https://blog.humon.is-a.dev/posts/a-very-honest-program): 18 Nov 2026. The earlier Chess0 sheet: TypeScript, perft, a million nodes a second.
+- [The catalogue was the easy part](https://blog.humon.is-a.dev/posts/the-catalogue-was-the-easy-part): 2 Nov 2026. Building the portfolio as a paper catalogue.
+- [Forty-five gigabytes, three logins](https://blog.humon.is-a.dev/posts/forty-five-gigabytes): 22 Oct 2026. Why Cloudy exists.
+- [Free forever is a constraint](https://blog.humon.is-a.dev/posts/free-forever): 14 Sep 2026. No accounts, no paywall, no analytics.
+- [Offcuts RSS](https://blog.humon.is-a.dev/feed.xml)
+- [Offcuts llms.txt](https://blog.humon.is-a.dev/llms.txt)
+- [Offcuts sitemap](https://blog.humon.is-a.dev/sitemap.xml)
 
 ## Contact
 - GitHub: https://github.com/ARYAN007H
