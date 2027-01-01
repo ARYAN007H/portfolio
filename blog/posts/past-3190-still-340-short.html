@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{if(localStorage.getItem("offcuts-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<title>Past 3190, still 340 short — Offcuts</title>
+<meta name="description" content="Chess0 left TypeScript, trained a 10-million-parameter net on a free Kaggle GPU, and beat Stockfish's UCI_Elo cap. Full Stockfish still wins.">
+<meta name="theme-color" content="#FBF7ED">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Offcuts">
+<meta property="og:title" content="Past 3190, still 340 short">
+<meta property="og:description" content="Chess0 left TypeScript, trained a 10-million-parameter net on a free Kaggle GPU, and beat Stockfish's UCI_Elo cap. Full Stockfish still wins.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://blog.humon.is-a.dev/posts/past-3190-still-340-short">
+<meta property="og:url" content="https://blog.humon.is-a.dev/posts/past-3190-still-340-short">
+<meta property="og:image" content="https://blog.humon.is-a.dev/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Offcuts — notes from Aryan™ Press">
+<meta name="twitter:image" content="https://blog.humon.is-a.dev/assets/og-card.png">
+<meta name="twitter:image:alt" content="Offcuts — notes from Aryan™ Press">
+<link rel="alternate" type="application/rss+xml" title="Offcuts — RSS" href="../feed.xml">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/fraunces-normal-400.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/fraunces-normal-900.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/spacemono-normal-400.woff2">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Past 3190, still 340 short",
+  "datePublished": "2027-01-01",
+  "author": {
+    "@type": "Person",
+    "name": "Aryan",
+    "url": "https://humon.is-a.dev/"
+  },
+  "url": "https://blog.humon.is-a.dev/posts/past-3190-still-340-short",
+  "image": "https://blog.humon.is-a.dev/assets/og-card.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Aryan™ Press",
+    "url": "https://humon.is-a.dev/"
+  }
+}
+
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the writing</a>
+
+<header class="mast wrap">
+  <div class="mast-rule">
+    <span>An occasional sheet from Aryan™ Press</span>
+    <span>Sheet No. 01</span>
+    <span>India · free</span>
+  </div>
+  <div class="mast-main">
+    <a class="wordmark" href="../index.html">Offcuts<span>™</span><span class="cut">✂</span></a>
+    <p class="mast-note">scraps from<br>the press floor
+      <svg viewBox="0 0 90 18" aria-hidden="true"><path d="M2 13 C 22 4, 38 15, 58 8 S 82 4, 88 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </p>
+  </div>
+  <nav class="nav" aria-label="Primary">
+    <a href="../index.html">Writing</a>
+    <a href="../archive.html">Archive</a>
+    <a href="../colophon.html">Colophon</a>
+    <a class="push" href="https://humon.is-a.dev/">Portfolio ↗</a>
+    <a class="rss" href="../feed.xml">RSS</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">☾ lights off</button>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <header class="article-head reveal">
+    <p class="kicker">Sheet No. 01 · Field note</p>
+    <h1>Past 3190, <em>still 340 short</em></h1>
+    <p class="dek">Chess0 left TypeScript, trained a 10-million-parameter net on a free Kaggle GPU, and beat Stockfish's UCI_Elo cap. Full Stockfish still wins.</p>
+    <div class="byline">
+      <span>By <b>Aryan</b></span>
+      <span><time datetime="2027-01-01">01 Jan 2027</time></span>
+      <span>9 min</span>
+      <span>Filed under: chess, Rust</span>
+    </div>
+  </header>
+
+  <div class="article">
+    <div class="prose">
+      <p>In <a href="a-very-honest-program.html">the sheet about Chess0</a>, I wrote that the NNUE training pipeline was in the repo and not in the product. That was true in November. It is not true now. I also wrote that the engine was TypeScript. That was true then too.</p>
+
+      <p>Chess0 is still a chess engine written from nothing. The one that ships is Rust: <code>#![no_std]</code> on <code>wasm32</code>, compiled to WebAssembly SIMD128 in the browser and AVX2 on the desktop. The live board is at <a href="https://openchess0.pages.dev" target="_blank" rel="noopener">openchess0.pages.dev</a>. The source is <a href="https://github.com/ARYAN007H/chess0" target="_blank" rel="noopener">ARYAN007H/chess0</a>. No account. You click a piece and it still answers with a number.</p>
+
+      <p>The previous sheet stopped at a million nodes a second and a promise. This one is about keeping the promise, and about the match results.</p>
+
+      <h2>A bigger net that got <em>faster</em></h2>
+
+      <p>The old evaluation was <code>C0NNUE02</code>: 102.6K parameters, shipped as <code>public/nnue-v1.bin</code>. The new one is <code>C0NNUE04</code>, architecture <code>HalfK32-416</code>, released as <code>nnue-v4-10m-rc1</code>. The shape is <code>(24576 -&gt; 416) x 2</code> SCReLU into 8 material output buckets. The file is 20,461,434 bytes, 19.51 MiB, with 91.2% nonzero weights.</p>
+
+      <p>That is about a hundred times more parameters. I expected a slower engine. Native search went from 2.56 M/s to 3.10 M/s, 21.1% faster. Dropping the L2 and L3 layers for SCReLU, and adding 64-slot Finny Tables, paid for the extra width. I did not plan that as a headline. I planned it as a way to stop the bigger net from being a tax.</p>
+
+      <p>Training was 8.9 billion single-pass quiet positions from <code>test80-2024</code>, January through May, on a free Kaggle 2×T4 at about 304k–311k positions a second. The shards streamed straight from Hugging Face through a custom multi-threaded Rust <code>sfbinpack</code> feeder. Nothing landed on the laptop. The laptop is an i3-1115G4 with 8 GB of RAM, running Arch. It cannot hold that dataset. It does not need to.</p>
+
+      <p>The check I actually care about is parity. Python, native AVX2, 24-ply Finny Table refresh, WASM SIMD128, and WASM scalar all agree to 0 centipawns. If the browser eval and the native eval disagree, the rest of the numbers are theatre.</p>
+
+      <aside class="margin">
+        A hundred times more parameters, and the engine got faster. I still don't trust a speedup until the evals match to 0 cp.
+        <span class="mono">— parity first</span>
+      </aside>
+
+      <h2>The <em>gauntlet</em></h2>
+
+      <p>I ran 160 games of <code>fastchess</code> at 5+0.05, one thread, 32 MB hash, openings from <code>8moves_v3.pgn</code>.</p>
+
+      <p>Against Chess0-v1, the 102.6K net with a ~3035 baseline: 48 wins, 2 losses, 10 draws. 88.33%. That is +351.7 ± 120.2 Elo, LOS 100%.</p>
+
+      <p>Against Stockfish with <code>UCI_Elo=3000</code>: 20 wins, 6 losses, 14 draws. 67.50%. +127.0 ± 89.9 Elo.</p>
+
+      <p>Against Stockfish at <code>UCI_Elo=3190</code>, which is as high as Stockfish's <code>UCI_LimitStrength</code> goes: 18 wins, 14 losses, 8 draws. 55.00%. +34.9 ± 80.6 Elo.</p>
+
+      <p>Against unrestricted one-thread Stockfish: 0 wins, 15 losses, 5 draws. 12.50%. −338.0 ± 141.3 Elo.</p>
+
+      <p>The honest anchor is around 3240 CCRL Blitz. The error bars on a 40-game match are real, about ±80. There is still a gap of roughly 340 Elo to full Stockfish. Holding five draws off unrestricted Stockfish is what convinced me the engine is a program. Losing fifteen games is what keeps this from being a victory post.</p>
+
+      <blockquote><p>Beating a strength cap is a measurement. Full Stockfish is the opponent that still tells the truth.</p></blockquote>
+
+      <h2>Two stray <em>bytes</em></h2>
+
+      <p>For a while every browser was stuck on the scalar WASM build, about 431k nodes a second. SIMD was compiled. SIMD was sitting in the repo. <code>WebAssembly.validate()</code> kept returning false, and the loader treated that as "this browser cannot do SIMD."</p>
+
+      <p>The probe bytes in <code>SIMD_PROBE_BYTES</code> had two extras: <code>0x41, 0x0b</code>. That was the whole bug. Remove those two bytes and <code>chess0-simd128.wasm</code> loaded immediately. I had spent longer looking at feature detection than at the probe itself.</p>
+
+      <h2>A 3.4-hour <em>shutdown</em></h2>
+
+      <p>The Kaggle run finished 8.9 billion positions and flushed the 20 MB <code>.bin</code> to <code>/kaggle/working</code>. Then Python's <code>FeederBatchPrefetcher</code> deadlocked. The feeder used a bounded <code>queue.Queue(maxsize=4)</code>. On an early mid-shard exit, <code>put()</code> waited for space while <code>close()</code> waited on <code>thread.join()</code>. The notebook sat there for 3.4 hours.</p>
+
+      <p>The weights survived. <code>MATCH=True</code>. I still had to fix the shutdown: non-blocking polling, queue draining, and a CI regression test that exits early on purpose. A training run that cannot stop is unfinished work with a file attached.</p>
+
+      <h2>Cutting my own <em>bloat</em></h2>
+
+      <p>The web app had collected 137-plus copy-pasted, file-shifted clone puzzles and 300-plus auto-generated spoiler lessons. I deleted them. What remains is 25 strictly verified unique puzzles and 5 handcrafted courses that do not print the answer in the title. A chess site that spoils its own puzzles is a quiz with the solutions on the back.</p>
+
+      <h2>Phase 5.2, and <em>2 million nodes</em></h2>
+
+      <p>Then the silicon work. Four-times unrolled AVX2 and WASM SIMD128 accumulator kernels. A dynamic 1–4096 MB lockless native transposition table with Lemire fast-range indexing, while <code>wasm32</code> keeps the zero-byte <code>.bss</code> static TT so the <code>.wasm</code> file does not grow. Fixed-point LMR in 1/1024 of a ply. Deferred lazy SEE. Dynamic root time management. And deleting a 1 MB per-move history-halving loop that had no business existing.</p>
+
+      <p>Native AVX2 from the starting position: 4.46 M/s with the 10.23M net, 4.67 M/s with the 6.30M net. WASM SIMD128 crossed 2.03 M/s with the 10.23M net and 2.41 M/s with the 6.30M net.</p>
+
+      <p>The browser build sets COOP and COEP so <code>SharedArrayBuffer</code> workers can share memory. Analysis can pull Lichess Cloud Eval at depth 55–75 and Syzygy tablebase results, then cache them. Those belong to other engines and other tables. They are useful. Chess0's own search is the part I have to stand behind.</p>
+
+      <p>On <code>wasm32</code> the transposition table and the accumulators live in <code>.bss</code>, zero-initialized statics. That is 0 bytes of <code>.wasm</code> bloat. The download stays the download.</p>
+
+      <h2>The teacher still <em>wins</em></h2>
+
+      <p>Copying Stockfish would be faster. I am trying to close the 340 Elo by building the next pieces myself.</p>
+
+      <p>There is a Gen-2 10M on-policy DAgger fine-tune running on the same Kaggle 2×T4: int16 pinned host-to-device copies, zero-sync Gloo DDP, fused AdamW, <code>_foreach_</code> EMA.</p>
+
+      <p>There is a 32-parameter SPSA search auto-tuner behind <code>--features tune</code>. In production and in WASM those parameters compile down to immediate constants. Tuning should not cost the shipped binary a branch.</p>
+
+      <p><code>C0NNUE05</code> is designed and not trained. Dual head: centipawn eval, plus learned tactical volatility, <code>|deep_eval - static_eval|</code>, in the same SIMD register pass. The plan is volatility-modulated pruning, LMR, and clock allocation, and a volatility-gated cascade of a Small 128 net and a Big 1024 net. A quiet position that does not need the big net should not pay for it.</p>
+
+      <p>And Chess0 1.0: portable Windows and Linux binaries, AVX2 and POPCNT, embedded NNUE, standard UCI <code>Hash</code> and <code>Move Overhead</code>, submitted for an official CCRL rating. The ~3240 figure is an anchor from a small gauntlet. CCRL is a list with rules. I want the number that lives there.</p>
+
+      <p>Stockfish is still stronger. That is useful. A ceiling you can measure is a direction. The engine still has no manners. The number is just larger, and still often negative when I deserve it.</p>
+
+      <p class="endmark">— 30 —</p>
+      <span class="sign">— Aryan</span>
+    </div>
+
+    <aside aria-label="Margin notes">
+      <p class="margin reveal">
+        Two bytes. 0x41, 0x0b. I will remember those the way I remember perft(5).
+        <span class="mono">— the probe</span>
+      </p>
+      <p class="margin reveal">
+        0 wins, 15 losses, 5 draws. The five draws are the interesting part. The fifteen losses are the honest part.
+        <span class="mono">— 20 games, full strength</span>
+      </p>
+    </aside>
+
+    <div class="article-foot">
+      <span>Filed 01 Jan 2027 · 9 min read</span>
+      <span><a href="../index.html">← All sheets</a></span>
+    </div>
+  </div>
+
+  <nav class="prevnext reveal" aria-label="More sheets">
+    <a href="a-thousand-downloads.html"><span>Next sheet</span><strong>A thousand downloads, no idea who you are →</strong></a>
+    <a href="../archive.html"><span>Archive</span><strong>Everything, by date →</strong></a>
+  </nav>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot-top">
+    <div>
+      <h2>Offcuts</h2>
+      <p>An imprint of Aryan™ Press. Set in Fraunces &amp; Space Mono,<br>printed on pixels. Served by Cloudflare Pages.</p>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+    <div class="foot-links">
+      <a href="https://humon.is-a.dev/">Portfolio</a>
+      <a href="https://github.com/ARYAN007H" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://instagram.com/im.humon0_0" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="mailto:aryan.chaudhary.akb@gmail.com">Email</a>
+      <a href="../feed.xml">RSS</a>
+    </div>
+  </div>
+  <div class="fine">
+    <span>© <span id="year">2026</span> Aryan™ Press</span>
+    <span>No analytics. No cookies. No accounts.</span>
+    <span>Hand-written HTML · no build step</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'),d=document.documentElement;
+  function paint(t){d.dataset.theme=t;b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'☀ lights on':'☾ lights off';}
+  try{paint(localStorage.getItem('offcuts-theme')==='dark'?'dark':'light');}catch(e){paint('light');}
+  b.addEventListener('click',function(){
+    var t=d.dataset.theme==='dark'?'light':'dark';
+    paint(t);try{localStorage.setItem('offcuts-theme',t);}catch(e){}
+  });
+  var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
+})();
+</script>
+
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  function show(el){ el.classList.add('in'); }
+  if(!('IntersectionObserver' in window)){ els.forEach(show); return; }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ show(e.target); io.unobserve(e.target); }
+    });
+  },{threshold:.08});
+  els.forEach(function(el){
+    if(el.getBoundingClientRect().top < window.innerHeight){ el.classList.add('instant'); show(el); }
+    else { io.observe(el); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,7 @@
 > Notes from Aryan™ Press: how the projects are built, what broke, and the decisions that do not fit on a spec sheet.
 
 ## Posts
+- [Past 3190, still 340 short](https://blog.humon.is-a.dev/posts/past-3190-still-340-short): Chess0 left TypeScript, trained a 10-million-parameter net on a free Kaggle GPU, and beat Stockfish's UCI_Elo cap. Full Stockfish still wins.
 - [A thousand downloads, no idea who you are](https://blog.humon.is-a.dev/posts/a-thousand-downloads): The counter on the spec sheets spent a week showing a dash. Fixing it meant admitting what the number actually measures.
 - [A very honest program](https://blog.humon.is-a.dev/posts/a-very-honest-program): A chess engine will not pretend your move was good. Notes on perft, a million nodes a second, and the comfort of being told you're wrong.
 - [The catalogue was the easy part](https://blog.humon.is-a.dev/posts/the-catalogue-was-the-easy-part): Twelve spec sheets, one static site, and the small lies we tell about launch week.

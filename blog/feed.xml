@@ -5,8 +5,16 @@
   <link>https://blog.humon.is-a.dev/</link>
   <description>Scraps from the press floor: notes on building native apps, small web things, and the parts that don't fit on a spec sheet.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 28 Dec 2026 05:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 05:00:00 +0000</lastBuildDate>
   <atom:link href="https://blog.humon.is-a.dev/feed.xml" rel="self" type="application/rss+xml"/>
+
+  <item>
+    <title>Past 3190, still 340 short</title>
+    <link>https://blog.humon.is-a.dev/posts/past-3190-still-340-short</link>
+    <guid isPermaLink="true">https://blog.humon.is-a.dev/posts/past-3190-still-340-short</guid>
+    <pubDate>Fri, 01 Jan 2027 05:00:00 +0000</pubDate>
+    <description>Chess0 left TypeScript, trained a 10-million-parameter net on a free Kaggle GPU, and beat Stockfish's UCI_Elo cap. Full Stockfish still wins.</description>
+  </item>
 
   <item>
     <title>A thousand downloads, no idea who you are</title>
